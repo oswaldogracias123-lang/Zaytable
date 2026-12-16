@@ -5,6 +5,7 @@ import { MathUtils, type Group } from 'three';
 import { FoodModel } from './FoodModel';
 import { Lights, SoftShadow } from './Lights';
 import { finePointer, reducedMotion } from './InView';
+import { PauseOffscreen, glSettings } from './canvas';
 
 export const HERO_MODEL = 'burger';
 
@@ -54,7 +55,8 @@ function Burger() {
 
 export default function HeroScene() {
   return (
-    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 2.4, 5.8], fov: 34 }} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 2.4, 5.8], fov: 34 }} gl={glSettings()}>
+      <PauseOffscreen />
       <Suspense fallback={null}>
         <Lights shadowOpacity={0} />
         <Parallax>

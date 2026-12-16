@@ -1,11 +1,12 @@
+import { photo } from '../lib/photo';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { Label, Lines } from './Motion';
 
 const KINDS = [
-  { img: '/images/fine-dining.jpg', name: 'Bistros', note: 'Pizza to plated mains', to: '/menu/kora-bistro' },
-  { img: '/images/indian-kitchen.jpg', name: 'Indian kitchens', note: 'Veg & non-veg marks', to: '/menu/kora-bistro' },
-  { img: '/images/artisan-bakery.jpg', name: 'Bakeries', note: 'Daily specials', to: '/menu/crumb-and-glaze' },
+  { img: '/images/fine-dining', name: 'Bistros', note: 'Pizza to plated mains', to: '/menu/kora-bistro' },
+  { img: '/images/indian-kitchen', name: 'Indian kitchens', note: 'Veg & non-veg marks', to: '/menu/kora-bistro' },
+  { img: '/images/artisan-bakery', name: 'Bakeries', note: 'Daily specials', to: '/menu/crumb-and-glaze' },
 ];
 
 const STATS = [
@@ -41,7 +42,7 @@ export function Tables() {
         <div className="mt-16 grid gap-4 sm:grid-cols-3">
           {KINDS.map((k, i) => (
             <Link key={k.name} to={k.to} className="zoom-img group relative block overflow-hidden rounded-4xl">
-              <img src={k.img} alt={`${k.name}: ${k.note}`} className="aspect-[4/5] w-full object-cover" loading="lazy" />
+              <img {...photo(k.img, '(min-width: 768px) 33vw, 100vw')} alt={`${k.name}: ${k.note}`} width={800} height={1000} className="aspect-[4/5] w-full object-cover" loading="lazy" decoding="async" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/80 to-transparent p-5 pt-16 text-cream">
                 <span>
                   <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-cream/70">0{i + 1} · {k.note}</span>

@@ -4,6 +4,7 @@ import { Orbit } from './Orbit';
 import { FoodModel } from './FoodModel';
 import { Lights } from './Lights';
 import { reducedMotion } from './InView';
+import { PauseOffscreen, glSettings } from './canvas';
 
 /** Mounts inside the model's Suspense boundary, so its effect runs once the model is loaded. */
 function Ready({ onReady }: { onReady: () => void }) {
@@ -23,7 +24,8 @@ export default function DishViewer({ model, size = 1.9, lift = 0 }: { model: str
       >
         <span className="block h-9 w-9 animate-spin rounded-full border-2 border-burgundy/15 border-t-burgundy" />
       </div>
-    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 1.6 + lift, 3.9], fov: 32 }} gl={{ alpha: true, powerPreference: 'high-performance' }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 1.6 + lift, 3.9], fov: 32 }} gl={glSettings()}>
+      <PauseOffscreen />
       <Suspense fallback={null}>
         <Lights shadowY={-0.55} shadowOpacity={0.45} shadowSize={size * 1.5} />
         <FoodModel key={model} name={model} size={size} ground position={[0, -0.55, 0]} />

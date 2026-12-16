@@ -1,21 +1,29 @@
 import { useEffect, type ReactNode } from 'react';
-import Lenis from 'lenis';
 import { motion, useScroll, useSpring } from 'framer-motion';
 
-/** Smooth inertial scrolling for the whole page; anchor links glide too. */
+/**
+ * Smooth inertial scrolling for mouse and trackpad; anchor links glide too.
+ * Touch screens keep the phone's own native scrolling (faster, and no per-frame script).
+ */
 export function SmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -72 } });
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
     let id = 0;
-    const raf = (t: number) => {
-      lenis.raf(t);
+    let lenis: { raf: (t: number) => void; destroy: () => void } | null = null;
+    let dead = false;
+    import('lenis').then(({ default: Lenis }) => {
+      if (dead) return;
+      lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -72 } });
+      const raf = (t: number) => {
+        lenis!.raf(t);
+        id = requestAnimationFrame(raf);
+      };
       id = requestAnimationFrame(raf);
-    };
-    id = requestAnimationFrame(raf);
+    });
     return () => {
+      dead = true;
       cancelAnimationFrame(id);
-      lenis.destroy();
+      lenis?.destroy();
     };
   }, []);
   return null;

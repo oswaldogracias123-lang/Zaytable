@@ -76,7 +76,7 @@
     @apply transition-all duration-300 ease-soft hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(33,21,15,0.35)];
   }
   .chip {
-    @apply inline-flex min-h-[36px] shrink-0 items-center rounded-full border px-4 text-[13px] font-semibold transition-colors duration-200;
+    @apply inline-flex min-h-[40px] shrink-0 items-center rounded-full border px-4 text-[13px] font-semibold transition-colors duration-200;
   }
   .link-draw {
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
@@ -94,6 +94,16 @@
 }
 
 @layer utilities {
+  /* a larger invisible touch area around small controls (44px+), without changing how they look */
+  .hit {
+    position: relative;
+  }
+  .hit::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+  }
+
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }

@@ -6,7 +6,7 @@ import { ArrowUpRight, Move3d, Star } from 'lucide-react';
 import type { Menu, MenuItem } from '@shared/index';
 import { MENUS, getMenu, inr } from '../lib/api';
 import { AXIS_COLOURS } from '../lib/taste';
-import { InView } from '../three/InView';
+import { InView, finePointer } from '../three/InView';
 import { thumbUrl } from '../three/thumbs';
 import { Label, Lines } from './Motion';
 import { MenuApp, VegMark } from './MenuApp';
@@ -21,6 +21,7 @@ export function LiveDemo() {
   const [menu, setMenu] = useState<Menu>(MENUS[0]);
   const [dish, setDish] = useState<MenuItem>(firstFeatured(MENUS[0]));
   const [qr, setQr] = useState('');
+  const [touch] = useState(() => !finePointer());
 
   useEffect(() => {
     let live = true;
@@ -78,16 +79,16 @@ export function LiveDemo() {
         </div>
 
         {/* phone + stage */}
-        <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-[auto_1fr]">
-          <div className="mx-auto w-[330px] rounded-[48px] bg-ink p-3 shadow-[0_40px_80px_-30px_rgba(33,21,15,0.55)] sm:w-[360px]">
+        <div className="mt-14 grid grid-cols-[minmax(0,1fr)] items-stretch gap-6 lg:grid-cols-[auto_1fr]">
+          <div className="mx-auto w-full min-w-0 max-w-[330px] rounded-[48px] bg-ink p-3 sm:max-w-none shadow-[0_40px_80px_-30px_rgba(33,21,15,0.55)] sm:w-[360px]">
             <div className="relative h-[660px] overflow-hidden rounded-[38px] bg-cream">
               <div className="absolute left-1/2 top-2 z-50 h-6 w-24 -translate-x-1/2 rounded-full bg-ink" />
               <MenuApp key={menu.slug} menu={menu} mode="phone" onPeek={(d) => d.model && setDish(d)} />
             </div>
           </div>
 
-          <div className="hidden min-w-0 flex-col gap-3 lg:flex">
-            <div className="relative flex-1 overflow-hidden rounded-4xl border border-ink/10 bg-cream">
+          <div className="hidden min-w-0 flex-col gap-3 md:flex">
+            <div className="relative min-h-[580px] flex-1 overflow-hidden rounded-4xl border border-ink/10 bg-cream lg:min-h-0">
               {/* soft spotlight behind the dish */}
               <div aria-hidden className="absolute left-1/2 top-[56%] aspect-square h-[58%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#F4E4DF_0%,#F4E4DF_45%,transparent_70%)]" />
               <InView className="absolute inset-0" margin="900px 0px">
@@ -158,7 +159,7 @@ export function LiveDemo() {
                 </div>
                 <div className="flex flex-col items-end gap-3">
                   <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                    <Move3d className="h-3.5 w-3.5" /> Drag to turn · scroll to zoom
+                    <Move3d className="h-3.5 w-3.5" /> {touch ? 'Drag to turn · pinch to zoom' : 'Drag to turn · scroll to zoom'}
                   </span>
                   <Link to={`/menu/${slug}`} className="btn-ghost bg-cream">
                     Open full menu <ArrowUpRight className="h-4 w-4" />

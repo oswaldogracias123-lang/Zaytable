@@ -18,13 +18,13 @@ export function Footer() {
               ['#how', 'Process'],
               ['#pricing', 'Pricing'],
             ].map(([h, l]) => (
-              <a key={h} href={h} className="link-draw w-fit py-1 hover:text-cream">
+              <a key={h} href={h} className="link-draw w-fit py-3 hover:text-cream">
                 {l}
               </a>
             ))}
           </nav>
           <div className="flex flex-col gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-cream/70">
-            <a href="mailto:hello@zaytable.example" className="link-draw inline-flex w-fit items-center gap-1.5 py-1 hover:text-cream">
+            <a href="mailto:hello@zaytable.example" className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
               hello@zaytable.example <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <span className="py-1">Mumbai · All of India</span>

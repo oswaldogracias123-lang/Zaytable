@@ -10,7 +10,7 @@ export const MENUS = [
     district: 'Bandra West, Mumbai',
     hours: '12 pm – 1 am',
     accent: '#6B0F1A',
-    cover: '/images/fine-dining.jpg',
+    cover: '/images/fine-dining',
     categories: ['Starters', 'Mains', 'Grill & Pizza', 'Desserts', 'Coffee'],
     items: [
       { id: 'kb-1', name: 'Punjabi Samosa Pair', category: 'Starters', price: 180, veg: true, popular: true, model: 'samosa',
@@ -44,7 +44,7 @@ export const MENUS = [
     district: 'Koramangala, Bengaluru',
     hours: '10 am – 10 pm',
     accent: '#7A2E3A',
-    cover: '/images/artisan-bakery.jpg',
+    cover: '/images/artisan-bakery',
     categories: ['Cakes', 'Pastry', 'Coffee'],
     items: [
       { id: 'cg-1', name: 'Raspberry Crown Tart', category: 'Cakes', price: 320, veg: true, popular: true, model: 'raspberry_cake',

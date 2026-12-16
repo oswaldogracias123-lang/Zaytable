@@ -18,6 +18,7 @@ import {
 } from 'three';
 import { Lights } from './Lights';
 import { reducedMotion } from './InView';
+import { PauseOffscreen, glSettings } from './canvas';
 
 // A burger built from code, layer by layer. Each layer drops in as `progress` (0–1) passes its turn.
 
@@ -306,7 +307,8 @@ function Burger({ progress }: { progress: MotionValue<number> }) {
 
 export default function BurgerScene({ progress }: { progress: MotionValue<number> }) {
   return (
-    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 2.3, 6.9], fov: 30 }} gl={{ alpha: true, powerPreference: 'high-performance' }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 2.3, 6.9], fov: 30 }} gl={glSettings()}>
+      <PauseOffscreen />
       <Suspense fallback={null}>
         <Lights shadowY={-0.76} shadowOpacity={0.6} shadowSize={3} />
         <Burger progress={progress} />

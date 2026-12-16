@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Label, Lines } from './Motion';
+import { finePointer } from '../three/InView';
 
 // Live restaurant sites built by Zaytable. `shot` is a full-length capture of the live page.
 const WORK = [
@@ -9,21 +10,21 @@ const WORK = [
     kind: 'Afghan fine dining',
     tags: ['Website', 'Digital menu', 'Gallery'],
     url: 'https://profound-florentine-f3f149.netlify.app/',
-    shot: '/work/zarafshan-full.webp',
+    shot: '/work/zarafshan-full',
   },
   {
     name: 'The Dragon Wok',
     kind: 'Chinese kitchen',
     tags: ['Website', 'Searchable menu', 'Story'],
     url: 'https://curious-druid-8ce9ad.netlify.app/',
-    shot: '/work/dragon-wok-full.webp',
+    shot: '/work/dragon-wok-full',
   },
   {
     name: 'The Royal Tadka',
     kind: 'Indian family restaurant',
     tags: ['Digital menu', 'Categories', 'Veg marks'],
     url: 'https://heroic-cuchufli-a9725f.netlify.app/',
-    shot: '/work/royal-tadka-full.webp',
+    shot: '/work/royal-tadka-full',
   },
 ];
 
@@ -51,13 +52,23 @@ function BrowserFrame({ w, className = '' }: { w: (typeof WORK)[number]; classNa
         </span>
       </div>
       <div className="relative aspect-[16/10] overflow-hidden bg-cream">
-        <img
-          src={w.shot}
+        <picture>
+          {/* touch screens cannot hover-scroll, so they get just the top of the page (a ~20 KB crop, not the full-length capture) */}
+          <source
+            media="(hover: none)"
+            srcSet={`${w.shot.replace('-full', '-top')}-600.webp 600w, ${w.shot.replace('-full', '-top')}-1200.webp 1200w`}
+            sizes="(min-width: 1024px) 60vw, 100vw"
+          />
+          <img
+          src={`${w.shot}-1200.webp`}
+          srcSet={`${w.shot}-600.webp 600w, ${w.shot}-1200.webp 1200w`}
+          sizes="(min-width: 1024px) 60vw, 100vw"
           alt={`${w.name} website, full page`}
           loading="lazy"
           decoding="async"
           className="absolute left-0 top-0 w-full translate-y-0 transition-[top,transform] duration-[7000ms] ease-in-out group-hover/frame:top-full group-hover/frame:-translate-y-full motion-reduce:transition-none"
-        />
+          />
+        </picture>
         <span className="pointer-events-none absolute bottom-4 right-4 flex items-center gap-2 rounded-[3px] bg-ink px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cream opacity-0 transition-opacity duration-300 group-hover/frame:opacity-100">
           Open live site <ArrowUpRight className="h-3.5 w-3.5" />
         </span>
@@ -68,6 +79,7 @@ function BrowserFrame({ w, className = '' }: { w: (typeof WORK)[number]; classNa
 
 export function Work() {
   const [active, setActive] = useState(0);
+  const [touch] = useState(() => !finePointer());
   const w = WORK[active];
 
   return (
@@ -81,8 +93,8 @@ export function Work() {
             </h2>
           </div>
           <p className="max-w-sm text-ink/70">
-            Live sites and menus we’ve shipped for restaurants, each designed from scratch around its kitchen. Hover a window to scroll
-            the real page.
+            Live sites and menus we’ve shipped for restaurants, each designed from scratch around its kitchen.{' '}
+            {touch ? 'Tap a window to open the live site.' : 'Hover a window to scroll the real page.'}
           </p>
         </div>
 

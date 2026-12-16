@@ -1,3 +1,4 @@
+import { photo } from '../lib/photo';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Flame, Leaf, Minus, Plus, Search, ShoppingBag, Star, X, Rotate3d } from 'lucide-react';
@@ -91,7 +92,7 @@ export function MenuApp({
       <div className={phone ? 'no-scrollbar flex-1 overflow-y-auto overscroll-contain pb-24' : 'pb-28'} data-lenis-prevent={phone || undefined}>
         {/* header */}
         <div className="relative h-40 overflow-hidden sm:h-48">
-          <img src={menu.cover} alt={`${menu.name} interior`} className="h-full w-full object-cover" />
+          <img {...photo(menu.cover, phone ? '360px' : '(min-width: 640px) 640px, 100vw')} alt={`${menu.name} interior`} className="h-full w-full object-cover" decoding="async" />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-4 text-cream">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cream/80">{menu.cuisine}</p>
@@ -132,7 +133,7 @@ export function MenuApp({
               <button
                 key={c}
                 onClick={() => setCat(c)}
-                className={`chip ${c === cat ? 'border-burgundy bg-burgundy text-cream' : 'border-line bg-white text-ink hover:border-burgundy/40'}`}
+                className={`chip hit ${c === cat ? 'border-burgundy bg-burgundy text-cream' : 'border-line bg-white text-ink hover:border-burgundy/40'}`}
               >
                 {c}
               </button>
@@ -291,18 +292,18 @@ function Stepper({ n, onAdd, onRemove, name }: { n: number; onAdd: () => void; o
       <button
         onClick={onAdd}
         aria-label={`Add ${name}`}
-        className="flex h-9 items-center gap-1 rounded-full border border-burgundy/30 px-3.5 text-xs font-bold text-burgundy transition-all hover:bg-burgundy hover:text-cream active:scale-95"
+        className="hit flex h-10 items-center gap-1 rounded-full border border-burgundy/30 px-4 text-xs font-bold text-burgundy transition-all hover:bg-burgundy hover:text-cream active:scale-95"
       >
         <Plus className="h-3.5 w-3.5" /> Add
       </button>
     );
   return (
-    <div className="flex h-9 items-center rounded-full bg-burgundy text-cream">
-      <button onClick={onRemove} aria-label={`Remove one ${name}`} className="grid h-9 w-9 place-items-center active:scale-90">
+    <div className="flex h-10 items-center rounded-full bg-burgundy text-cream">
+      <button onClick={onRemove} aria-label={`Remove one ${name}`} className="hit grid h-10 w-10 place-items-center active:scale-90">
         <Minus className="h-3.5 w-3.5" />
       </button>
       <span className="w-4 text-center text-xs font-bold">{n}</span>
-      <button onClick={onAdd} aria-label={`Add one more ${name}`} className="grid h-9 w-9 place-items-center active:scale-90">
+      <button onClick={onAdd} aria-label={`Add one more ${name}`} className="hit grid h-10 w-10 place-items-center active:scale-90">
         <Plus className="h-3.5 w-3.5" />
       </button>
     </div>
@@ -345,7 +346,7 @@ function Sheet({
           >
             <div className="sticky top-0 z-10 flex justify-between bg-cream py-2">
               <span className="mx-auto mt-1 h-1 w-10 rounded-full bg-line" />
-              <button onClick={onClose} aria-label="Close" className="absolute right-0 top-1 grid h-9 w-9 place-items-center rounded-full bg-white">
+              <button onClick={onClose} aria-label="Close" className="absolute right-0 top-0 grid h-11 w-11 place-items-center rounded-full bg-white">
                 <X className="h-4 w-4" />
               </button>
             </div>
