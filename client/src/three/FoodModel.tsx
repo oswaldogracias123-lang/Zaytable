@@ -44,17 +44,3 @@ export function FoodModel({ name, size = 1, ground = false, ...props }: Props) {
     </group>
   );
 }
-
-export const ALL_MODELS = [
-  'croissant',
-  'strawberry_chocolate_cake',
-  'carrot_cake',
-  'carved_wooden_plate',
-  'lemon',
-  'food_lime_01',
-  'food_pomegranate_01',
-  'food_kiwi_01',
-  'food_avocado_01',
-  'food_ginger_01',
-  'tea_set_01',
-];

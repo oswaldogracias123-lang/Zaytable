@@ -12,6 +12,7 @@ import {
   WebGLRenderer,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { modelUrl } from './FoodModel';
 
@@ -23,7 +24,7 @@ const pending = new Map<string, Promise<string>>();
 let renderer: WebGLRenderer | null = null;
 let envTex: ReturnType<PMREMGenerator['fromScene']>['texture'] | null = null;
 let queue: Promise<unknown> = Promise.resolve();
-const loader = new GLTFLoader();
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const SIZE = 320;
 
 function getRenderer() {
@@ -55,10 +56,11 @@ async function render(name: string): Promise<string> {
   const centre = box.getCenter(new Vector3());
   obj.position.sub(centre);
   obj.rotation.y = -0.5;
+  obj.updateMatrixWorld(true);
   scene.add(obj);
 
   const radius = size.length() / 2;
-  const cam = new PerspectiveCamera(30, 1, 0.01, 100);
+  const cam = new PerspectiveCamera(30, 1, radius / 50, radius * 40);
   const dist = radius / Math.sin((30 * Math.PI) / 360);
   cam.position.set(0, dist * 0.45, dist * 0.9);
   cam.lookAt(0, 0, 0);

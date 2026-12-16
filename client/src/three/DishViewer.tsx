@@ -6,13 +6,16 @@ import { Lights } from './Lights';
 import { reducedMotion } from './InView';
 
 /** Spin-able 3D view of one dish, used in the menu's dish sheet. */
-export default function DishViewer({ model }: { model: string }) {
+export default function DishViewer({ model, size = 1.9, lift = 0 }: { model: string; size?: number; lift?: number }) {
   return (
-    <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 1.2, 3.4], fov: 32 }} gl={{ alpha: true }}>
+    <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 1.6 + lift, 3.9], fov: 32 }} gl={{ alpha: true }}>
       <Suspense fallback={null}>
         <Lights shadowY={-0.55} shadowOpacity={0.45} />
-        <FoodModel name="carved_wooden_plate" size={2.1} ground position={[0, -0.55, 0]} />
-        <FoodModel key={model} name={model} size={model === 'tea_set_01' ? 1.6 : 1.15} ground position={[0, -0.47, 0]} />
+        <mesh position={[0, -0.58, 0]} scale={size / 1.9} receiveShadow>
+          <cylinderGeometry args={[1.25, 1.3, 0.06, 64]} />
+          <meshStandardMaterial color="#F5ECDD" roughness={0.8} />
+        </mesh>
+        <FoodModel key={model} name={model} size={size} ground position={[0, -0.55, 0]} />
       </Suspense>
       <OrbitControls
         enablePan={false}

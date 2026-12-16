@@ -10,7 +10,6 @@ export function Hero() {
   const [index, setIndex] = useState(0);
   const dish = HERO_DISHES[index];
   const next = () => setIndex((i) => (i + 1) % HERO_DISHES.length);
-  const menuUrl = typeof window !== 'undefined' ? `${window.location.origin}/menu/kora-cafe` : '/menu/kora-cafe';
 
   return (
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden pt-[72px]" aria-labelledby="hero-title">
@@ -36,7 +35,7 @@ export function Hero() {
       <div className="enter enter-2 absolute inset-x-0 top-[140px] z-10 h-[320px] sm:bottom-0 sm:top-[10%] sm:h-auto">
         <InView className="h-full w-full">
           <Suspense fallback={null}>
-            <HeroScene index={index} onNext={next} menuUrl={menuUrl} />
+            <HeroScene index={index} onNext={next} />
           </Suspense>
         </InView>
       </div>

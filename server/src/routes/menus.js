@@ -45,6 +45,7 @@ export async function seedMenus() {
   for (const m of MENUS) {
     await Menu.updateOne({ slug: m.slug }, { $set: m }, { upsert: true });
   }
+  await Menu.deleteMany({ slug: { $nin: MENUS.map((m) => m.slug) } });
   console.log(`[zaytable-api] Seeded ${MENUS.length} demo menus`);
 }
 

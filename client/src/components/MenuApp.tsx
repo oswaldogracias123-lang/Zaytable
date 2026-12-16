@@ -39,7 +39,19 @@ export function DishThumb({ item, className = '' }: { item: Pick<MenuItem, 'mode
 
 type Picks = Record<string, number>;
 
-export function MenuApp({ menu, mode = 'page' }: { menu: Menu; mode?: 'phone' | 'page' }) {
+export function MenuApp({
+  menu,
+  mode = 'page',
+  onPeek,
+  flat3d = false,
+}: {
+  menu: Menu;
+  mode?: 'phone' | 'page';
+  /** Called when a dish is hovered or opened (the homepage demo shows it large beside the phone). */
+  onPeek?: (item: MenuItem) => void;
+  /** Show a still picture in the dish sheet instead of a live 3D view. */
+  flat3d?: boolean;
+}) {
   const [cat, setCat] = useState<string>('All');
   const [vegOnly, setVegOnly] = useState(false);
   const [q, setQ] = useState('');
@@ -47,6 +59,10 @@ export function MenuApp({ menu, mode = 'page' }: { menu: Menu; mode?: 'phone' | 
   const [picks, setPicks] = useState<Picks>({});
   const [showPicks, setShowPicks] = useState(false);
   const phone = mode === 'phone';
+  const openItem = (item: MenuItem) => {
+    setOpen(item);
+    onPeek?.(item);
+  };
   const layer = phone ? 'absolute' : 'fixed';
 
   const items = useMemo(
@@ -127,13 +143,13 @@ export function MenuApp({ menu, mode = 'page' }: { menu: Menu; mode?: 'phone' | 
         {/* items */}
         <ul className="space-y-2.5 px-4">
           {items.map((item) => (
-            <li key={item.id}>
+            <li key={item.id} onMouseEnter={() => onPeek?.(item)}>
               <div className="flex w-full gap-3 rounded-3xl border border-line bg-white p-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-burgundy/30">
-                <button onClick={() => setOpen(item)} className="shrink-0" aria-label={`Open ${item.name}`}>
+                <button onClick={() => openItem(item)} className="shrink-0" aria-label={`Open ${item.name}`}>
                   <DishThumb item={item} className="h-[86px] w-[86px]" />
                 </button>
                 <div className="min-w-0 flex-1 py-0.5">
-                  <button onClick={() => setOpen(item)} className="block w-full text-left">
+                  <button onClick={() => openItem(item)} className="block w-full text-left">
                     <span className="flex items-center gap-1.5">
                       <VegMark veg={item.veg} />
                       {item.popular && (
@@ -185,14 +201,14 @@ export function MenuApp({ menu, mode = 'page' }: { menu: Menu; mode?: 'phone' | 
         {open && (
           <div>
             <div className="relative -mx-5 -mt-2 h-60 bg-gradient-to-b from-sand to-cream">
-              {open.model ? (
+              {open.model && !flat3d ? (
                 <Suspense fallback={<DishThumb item={open} className="h-full w-full !rounded-none !bg-transparent" />}>
                   <DishViewer model={open.model} />
                 </Suspense>
               ) : (
                 <DishThumb item={open} className="h-full w-full !rounded-none" />
               )}
-              {open.model && (
+              {open.model && !flat3d && (
                 <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-muted">
                   Drag to turn the dish
                 </span>

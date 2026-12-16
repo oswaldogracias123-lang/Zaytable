@@ -3,8 +3,8 @@ import { ArrowUpRight } from 'lucide-react';
 import { Label, Lines } from './Motion';
 
 const KINDS = [
-  { img: '/images/modern-cafe.jpg', name: 'Cafés', note: 'All-day menus', to: '/menu/kora-cafe' },
-  { img: '/images/indian-kitchen.jpg', name: 'Indian kitchens', note: 'Veg & non-veg marks', to: '/menu/bawarchi-house' },
+  { img: '/images/fine-dining.jpg', name: 'Bistros', note: 'Pizza to plated mains', to: '/menu/kora-bistro' },
+  { img: '/images/indian-kitchen.jpg', name: 'Indian kitchens', note: 'Veg & non-veg marks', to: '/menu/kora-bistro' },
   { img: '/images/artisan-bakery.jpg', name: 'Bakeries', note: 'Daily specials', to: '/menu/crumb-and-glaze' },
 ];
 

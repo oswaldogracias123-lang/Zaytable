@@ -7,7 +7,7 @@ import { MenuApp } from '../components/MenuApp';
 
 /** The page a guest lands on after scanning a table card. */
 export function MenuPage() {
-  const { slug = 'kora-cafe' } = useParams();
+  const { slug = 'kora-bistro' } = useParams();
   const [menu, setMenu] = useState<Menu | null | undefined>(undefined);
 
   useEffect(() => {
