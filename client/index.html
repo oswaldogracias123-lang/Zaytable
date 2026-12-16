@@ -14,9 +14,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
       <script>
-      // Home page only: start the first hero dish (its still, then its 3D file) before the app boots.
+      // Home page only: start downloading the hero burger before the app boots.
       if (location.pathname === '/') {
-        [['/thumbs/burger.webp?v=2', 'image'], ['/models/burger.glb?v=2', 'fetch']].forEach(function (a) {
+        [['/models/burger.glb?v=2', 'fetch']].forEach(function (a) {
           var l = document.createElement('link');
           l.rel = 'preload'; l.href = a[0]; l.as = a[1];
           if (a[1] === 'fetch') l.crossOrigin = 'anonymous'; else l.fetchPriority = 'high';

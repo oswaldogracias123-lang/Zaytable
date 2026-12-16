@@ -268,18 +268,28 @@ function Burger({ progress }: { progress: MotionValue<number> }) {
   useFrame((s, dt) => {
     const p = still ? 1 : progress.get();
     const n = layers.length;
+    const time = s.clock.elapsedTime;
+    const GAP = 0.42; // spacing of the exploded stack
+    let settled = 0;
     layers.forEach((l, i) => {
       const g = refs.current[i];
       if (!g) return;
-      // each layer gets its own slice of the scroll, overlapping a little
-      const start = (i / n) * 0.85;
-      const local = MathUtils.clamp((p - start) / (0.85 / n + 0.06), 0, 1);
+      // every layer is always on screen: it hovers in an exploded stack, then drops into place in turn
+      const start = (i / n) * 0.8;
+      const local = MathUtils.clamp((p - start) / (0.8 / n + 0.05), 0, 1);
       const fall = 1 - Math.pow(1 - local, 3);
+      settled += fall;
       const bounce = local > 0.75 && local < 1 ? Math.sin(((local - 0.75) / 0.25) * Math.PI) * 0.05 : 0;
-      g.position.y = MathUtils.lerp(l.y + 3.2, l.y, fall) + bounce;
-      g.visible = local > 0.001;
-      g.rotation.y = (1 - fall) * (i % 2 ? 1.2 : -1.2);
+      const hover = still ? 0 : Math.sin(time * 1.4 + i * 0.9) * 0.035 * (1 - fall);
+      g.position.y = l.y + i * GAP * (1 - fall) + bounce + hover;
+      g.rotation.y = (1 - fall) * Math.sin(time * 0.5 + i) * 0.25;
     });
+    // camera pulls back to frame the tall exploded stack and eases in as it closes up
+    const k = settled / n;
+    const ty = MathUtils.lerp(0.95, 0.05, k);
+    const zoom = MathUtils.lerp(1.6, 1, k);
+    s.camera.position.set(0, 2.3 * zoom + ty * 0.4, 6.9 * zoom);
+    s.camera.lookAt(0, ty, 0);
     if (root.current && !still) root.current.rotation.y += dt * 0.25 + s.pointer.x * 0.002;
   });
 

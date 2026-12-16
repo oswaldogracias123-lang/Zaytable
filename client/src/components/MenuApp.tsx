@@ -202,7 +202,13 @@ export function MenuApp({
           <div>
             <div className="relative -mx-5 -mt-2 h-60 bg-gradient-to-b from-sand to-cream">
               {open.model && !flat3d ? (
-                <Suspense fallback={<DishThumb item={open} className="h-full w-full !rounded-none !bg-transparent" />}>
+                <Suspense
+                  fallback={
+                    <div className="grid h-full w-full place-items-center">
+                      <span className="h-9 w-9 animate-spin rounded-full border-2 border-burgundy/15 border-t-burgundy" />
+                    </div>
+                  }
+                >
                   <DishViewer model={open.model} />
                 </Suspense>
               ) : (

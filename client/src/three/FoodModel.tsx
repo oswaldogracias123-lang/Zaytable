@@ -15,6 +15,9 @@ import { ASSET_VERSION } from './thumbs';
 
 export const modelUrl = (name: string) => `/models/${name}.glb?v=${ASSET_VERSION}`;
 
+/** Starts downloading a dish so it is ready before it is shown. */
+export const preloadModel = (name: string) => useGLTF.preload(modelUrl(name));
+
 /** Loads a photo-scanned dish (meshopt + WebP) and normalises its size and pivot. */
 export function FoodModel({ name, size = 1, ground = false, ...props }: Props) {
   const { scene } = useGLTF(modelUrl(name));
