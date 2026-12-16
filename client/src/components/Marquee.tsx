@@ -1,4 +1,4 @@
-const WORDS = ['Scan the table', 'Turn the dish in 3D', 'Veg filter', 'Ask Taste Bud', 'Show the waiter', 'No app to download', 'Prices updated same day'];
+const WORDS = ['Scan the table', 'Turn the dish in 3D', 'Veg filter', 'Taste notes on every dish', 'Show the waiter', 'No app to download', 'Prices updated same day'];
 
 export function Marquee() {
   const row = [...WORDS, ...WORDS];

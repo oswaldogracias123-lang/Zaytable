@@ -1,9 +1,9 @@
 import { Suspense, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import { Orbit } from './Orbit';
 import { MathUtils, type Group } from 'three';
 import { FoodModel } from './FoodModel';
-import { Lights } from './Lights';
+import { Lights, SoftShadow } from './Lights';
 import { finePointer, reducedMotion } from './InView';
 
 export const HERO_MODEL = 'burger';
@@ -33,6 +33,7 @@ function Burger() {
   useFrame((s, dt) => {
     const g = ref.current;
     if (!g) return;
+    if (t.current === 0) performance.mark('hero-3d-drawn');
     t.current = Math.min(1, t.current + dt * 1.4);
     const ease = 1 - Math.pow(1 - t.current, 3);
     const time = s.clock.elapsedTime;
@@ -53,17 +54,18 @@ function Burger() {
 
 export default function HeroScene() {
   return (
-    <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 2.4, 5.8], fov: 34 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 2.4, 5.8], fov: 34 }} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}>
       <Suspense fallback={null}>
-        <Lights shadowY={0.15} shadowOpacity={0.4} />
+        <Lights shadowOpacity={0} />
         <Parallax>
           <Place>
+            <SoftShadow y={-0.02} size={3.1} opacity={0.32} />
             <Burger />
           </Place>
         </Parallax>
       </Suspense>
       {finePointer() && (
-        <OrbitControls enableZoom={false} enablePan={false} minPolarAngle={0.8} maxPolarAngle={1.35} rotateSpeed={0.6} target={[0, 0.2, 0]} />
+        <Orbit enableZoom={false} enablePan={false} minPolarAngle={0.8} maxPolarAngle={1.35} rotateSpeed={0.6} target={[0, 0.2, 0]} />
       )}
     </Canvas>
   );

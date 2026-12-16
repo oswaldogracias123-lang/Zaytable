@@ -47,7 +47,7 @@ export function Contact() {
     <section id="contact" className="flex min-h-[100svh] items-center bg-sand/60 py-24" aria-labelledby="contact-title">
       <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <Label n="07">Book a demo</Label>
+          <Label n="06">Book a demo</Label>
           <h2 id="contact-title" className="display mt-6 text-[40px] sm:text-[56px] lg:text-[64px]">
             Let’s put your menu on <span className="serif-i text-burgundy">every</span> table.
           </h2>

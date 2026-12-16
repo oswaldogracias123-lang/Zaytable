@@ -5,7 +5,6 @@ import { ArrowUpRight, Menu as MenuIcon, X } from 'lucide-react';
 const LINKS = [
   { href: '#work', label: 'Work' },
   { href: '#demo', label: 'Live menu' },
-  { href: '#tastebud', label: 'Taste Bud' },
   { href: '#how', label: 'Process' },
   { href: '#pricing', label: 'Pricing' },
 ];

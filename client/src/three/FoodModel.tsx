@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
-import { useGLTF } from '@react-three/drei';
 import { Box3, Group, Mesh, Vector3 } from 'three';
-import type { ThreeElements } from '@react-three/fiber';
+import { useLoader, type ThreeElements } from '@react-three/fiber';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
 type Props = ThreeElements['group'] & {
   name: string;
@@ -13,14 +14,18 @@ type Props = ThreeElements['group'] & {
 
 import { ASSET_VERSION } from './thumbs';
 
+const withMeshopt = (l: GLTFLoader) => {
+  l.setMeshoptDecoder(MeshoptDecoder);
+};
+
 export const modelUrl = (name: string) => `/models/${name}.glb?v=${ASSET_VERSION}`;
 
 /** Starts downloading a dish so it is ready before it is shown. */
-export const preloadModel = (name: string) => useGLTF.preload(modelUrl(name));
+export const preloadModel = (name: string) => useLoader.preload(GLTFLoader, modelUrl(name), withMeshopt);
 
 /** Loads a photo-scanned dish (meshopt + WebP) and normalises its size and pivot. */
 export function FoodModel({ name, size = 1, ground = false, ...props }: Props) {
-  const { scene } = useGLTF(modelUrl(name));
+  const { scene } = useLoader(GLTFLoader, modelUrl(name), withMeshopt);
 
   const object = useMemo(() => {
     const inner = scene.clone(true);
@@ -33,8 +38,7 @@ export function FoodModel({ name, size = 1, ground = false, ...props }: Props) {
     inner.traverse((o) => {
       const m = o as Mesh;
       if (m.isMesh) {
-        m.castShadow = true;
-        m.receiveShadow = true;
+        m.frustumCulled = false;
       }
     });
     const outer = new Group();

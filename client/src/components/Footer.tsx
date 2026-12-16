@@ -15,7 +15,6 @@ export function Footer() {
             {[
               ['#work', 'Work'],
               ['#demo', 'Live menu'],
-              ['#tastebud', 'Taste Bud'],
               ['#how', 'Process'],
               ['#pricing', 'Pricing'],
             ].map(([h, l]) => (

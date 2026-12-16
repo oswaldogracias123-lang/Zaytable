@@ -270,7 +270,7 @@ function Burger({ progress }: { progress: MotionValue<number> }) {
     const n = layers.length;
     const time = s.clock.elapsedTime;
     const GAP = 0.42; // spacing of the exploded stack
-    let settled = 0;
+    let topFall = 0;
     layers.forEach((l, i) => {
       const g = refs.current[i];
       if (!g) return;
@@ -278,14 +278,14 @@ function Burger({ progress }: { progress: MotionValue<number> }) {
       const start = (i / n) * 0.8;
       const local = MathUtils.clamp((p - start) / (0.8 / n + 0.05), 0, 1);
       const fall = 1 - Math.pow(1 - local, 3);
-      settled += fall;
+      if (i === n - 1) topFall = fall;
       const bounce = local > 0.75 && local < 1 ? Math.sin(((local - 0.75) / 0.25) * Math.PI) * 0.05 : 0;
       const hover = still ? 0 : Math.sin(time * 1.4 + i * 0.9) * 0.035 * (1 - fall);
       g.position.y = l.y + i * GAP * (1 - fall) + bounce + hover;
       g.rotation.y = (1 - fall) * Math.sin(time * 0.5 + i) * 0.25;
     });
-    // camera pulls back to frame the tall exploded stack and eases in as it closes up
-    const k = settled / n;
+    // camera frames the stack by its highest piece (the top bun, which lands last), so nothing is ever cut off
+    const k = topFall;
     const ty = MathUtils.lerp(0.95, 0.05, k);
     const zoom = MathUtils.lerp(1.6, 1, k);
     s.camera.position.set(0, 2.3 * zoom + ty * 0.4, 6.9 * zoom);
@@ -306,9 +306,9 @@ function Burger({ progress }: { progress: MotionValue<number> }) {
 
 export default function BurgerScene({ progress }: { progress: MotionValue<number> }) {
   return (
-    <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 2.3, 6.9], fov: 30 }} gl={{ alpha: true }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 2.3, 6.9], fov: 30 }} gl={{ alpha: true, powerPreference: 'high-performance' }}>
       <Suspense fallback={null}>
-        <Lights shadowY={-0.76} shadowOpacity={0.55} />
+        <Lights shadowY={-0.76} shadowOpacity={0.6} shadowSize={3} />
         <Burger progress={progress} />
       </Suspense>
     </Canvas>

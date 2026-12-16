@@ -40,7 +40,7 @@ export function HowItWorks() {
         <div className="wrap relative grid min-h-0 flex-1 grid-rows-[auto_1fr] gap-2 pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_200px] lg:grid-rows-1 lg:gap-6 lg:pt-10">
           {/* title */}
           <div className="relative z-10 lg:pt-4">
-            <Label n="05" light>
+            <Label n="04" light>
               Process
             </Label>
             <h2 id="how-title" className="display mt-4 text-[30px] sm:text-[48px] lg:mt-6 lg:text-[58px]">

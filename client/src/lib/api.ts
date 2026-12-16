@@ -1,6 +1,5 @@
-import type { Menu, Profile, RankedDish } from '@shared/index';
+import type { Menu } from '@shared/index';
 import { MENUS, findMenu } from '@shared/menus.js';
-import { rankDishes, profileName } from '@shared/tastebud.js';
 
 // Every call falls back to the built-in demo data, so the site still works without the API.
 
@@ -15,19 +14,6 @@ export async function getMenu(slug: string): Promise<Menu | null> {
   return findMenu(slug);
 }
 
-export async function askTasteBud(profile: Profile): Promise<{ name: string; matches: RankedDish[] }> {
-  try {
-    const r = await fetch('/api/tastebud', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(profile),
-    });
-    if (r.ok) return await r.json();
-  } catch {
-    /* offline */
-  }
-  return { name: profileName(profile), matches: rankDishes(MENUS, profile, 3) };
-}
 
 export interface EnquiryPayload {
   restaurantName: string;

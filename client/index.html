@@ -10,20 +10,25 @@
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#FFF8EE" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-      <script>
-      // Home page only: start downloading the hero burger before the app boots.
+    <script>
+      // Home page only: fetch the hero burger and the 3D code it needs while the app boots.
       if (location.pathname === '/') {
-        [['/models/burger.glb?v=2', 'fetch']].forEach(function (a) {
+        var add = function (rel, href, as) {
           var l = document.createElement('link');
-          l.rel = 'preload'; l.href = a[0]; l.as = a[1];
-          if (a[1] === 'fetch') l.crossOrigin = 'anonymous'; else l.fetchPriority = 'high';
+          l.rel = rel; l.href = href;
+          if (as) { l.as = as; l.crossOrigin = 'anonymous'; }
+          if (rel === 'modulepreload') l.crossOrigin = 'anonymous';
           document.head.appendChild(l);
-        });
+        };
+        add('preload', '/models/burger.glb?v=3', 'fetch');
+        /*HERO_CHUNKS*/[].forEach(function (f) { add('modulepreload', f); });
       }
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" /></noscript>
   </head>
   <body class="bg-cream text-ink antialiased">
     <div id="root"></div>

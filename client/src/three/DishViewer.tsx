@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import { Orbit } from './Orbit';
 import { FoodModel } from './FoodModel';
 import { Lights } from './Lights';
 import { reducedMotion } from './InView';
@@ -23,13 +23,13 @@ export default function DishViewer({ model, size = 1.9, lift = 0 }: { model: str
       >
         <span className="block h-9 w-9 animate-spin rounded-full border-2 border-burgundy/15 border-t-burgundy" />
       </div>
-    <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 1.6 + lift, 3.9], fov: 32 }} gl={{ alpha: true }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 1.6 + lift, 3.9], fov: 32 }} gl={{ alpha: true, powerPreference: 'high-performance' }}>
       <Suspense fallback={null}>
-        <Lights shadowY={-0.55} shadowOpacity={0.45} />
+        <Lights shadowY={-0.55} shadowOpacity={0.45} shadowSize={size * 1.5} />
         <FoodModel key={model} name={model} size={size} ground position={[0, -0.55, 0]} />
         <Ready key={`r-${model}`} onReady={() => setShown(model)} />
       </Suspense>
-      <OrbitControls
+      <Orbit
         enablePan={false}
         enableZoom
         minDistance={2.4}

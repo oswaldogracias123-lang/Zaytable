@@ -2,7 +2,6 @@ import { Navbar } from '../components/Navbar';
 import { Hero } from '../components/Hero';
 import { Tables } from '../components/Tables';
 import { LiveDemo } from '../components/LiveDemo';
-import { TasteBud } from '../components/TasteBud';
 import { HowItWorks } from '../components/HowItWorks';
 import { Pricing } from '../components/Pricing';
 import { Contact } from '../components/Contact';
@@ -23,7 +22,6 @@ export function HomePage() {
         <Tables />
         <Work />
         <LiveDemo />
-        <TasteBud />
         <HowItWorks />
         <Pricing />
         <Contact />
