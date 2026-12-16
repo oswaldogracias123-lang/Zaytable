@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-cream font-sans text-ink;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: #6b0f1a;
+    color: #fff8ee;
+  }
+  *:focus-visible {
+    outline: 2px solid #6b0f1a;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-wrap px-5 sm:px-8 lg:px-10;
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted;
+  }
+  .display {
+    @apply font-display font-black uppercase leading-[0.9] tracking-[-0.025em];
+  }
+  .h2 {
+    @apply display text-[44px] sm:text-[64px] lg:text-[88px];
+  }
+  .serif-i {
+    @apply font-serif font-normal normal-case italic tracking-[-0.01em];
+  }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[3px] px-6 font-mono text-[12px] font-medium uppercase tracking-[0.14em] transition-all duration-300 ease-soft active:scale-[0.97];
+  }
+  .btn-primary {
+    @apply btn bg-burgundy text-cream hover:-translate-y-0.5 hover:bg-burgundy-deep hover:shadow-[0_10px_30px_-10px_rgba(107,15,26,0.6)];
+  }
+  .btn-ghost {
+    @apply btn border border-ink/80 bg-transparent text-ink hover:-translate-y-0.5 hover:bg-ink hover:text-cream;
+  }
+  .btn-arrow {
+    @apply grid h-7 w-7 place-items-center rounded-[2px] bg-cream text-burgundy transition-transform duration-300 ease-soft;
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+  .card {
+    @apply rounded-4xl border border-line bg-white/70;
+  }
+  .lift {
+    @apply transition-all duration-300 ease-soft hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(33,21,15,0.35)];
+  }
+  .chip {
+    @apply inline-flex min-h-[36px] shrink-0 items-center rounded-full border px-4 text-[13px] font-semibold transition-colors duration-200;
+  }
+  .link-draw {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-draw:hover {
+    background-size: 100% 1px;
+  }
+  .zoom-img img {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .zoom-img:hover img {
+    transform: scale(1.03);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* Hero entrance — runs once on load */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.enter {
+  animation: enter 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.enter-1 { animation-delay: 0.08s; }
+.enter-2 { animation-delay: 0.18s; }
+.enter-3 { animation-delay: 0.28s; }
+.enter-4 { animation-delay: 0.4s; }
+
+/* Range sliders for Taste Bud */
+input[type='range'].taste {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--c) 0 var(--p), #eadfcf var(--p) 100%);
+  cursor: pointer;
+}
+input[type='range'].taste::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--c);
+  box-shadow: 0 4px 10px rgba(33, 21, 15, 0.18);
+  transition: transform 0.2s;
+}
+input[type='range'].taste::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type='range'].taste::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--c);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

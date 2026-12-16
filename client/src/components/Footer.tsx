@@ -1,0 +1,43 @@
+import { ArrowUpRight } from 'lucide-react';
+
+export function Footer() {
+  return (
+    <footer className="overflow-hidden bg-ink text-cream">
+      <div className="wrap pt-16">
+        <div className="grid gap-10 border-b border-cream/10 pb-12 md:grid-cols-[1.4fr_1fr_1fr]">
+          <p className="display text-4xl sm:text-5xl">
+            Better menus,
+            <br />
+            <span className="serif-i text-[#F6C9C0]">fuller</span> tables.
+          </p>
+          <nav aria-label="Footer" className="flex flex-col gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-cream/70">
+            {[
+              ['#work', 'Work'],
+              ['#demo', 'Live menu'],
+              ['#tastebud', 'Taste Bud'],
+              ['#how', 'Process'],
+              ['#pricing', 'Pricing'],
+            ].map(([h, l]) => (
+              <a key={h} href={h} className="link-draw w-fit py-1 hover:text-cream">
+                {l}
+              </a>
+            ))}
+          </nav>
+          <div className="flex flex-col gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-cream/70">
+            <a href="mailto:hello@zaytable.example" className="link-draw inline-flex w-fit items-center gap-1.5 py-1 hover:text-cream">
+              hello@zaytable.example <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <span className="py-1">Mumbai · All of India</span>
+          </div>
+        </div>
+        <p aria-hidden className="display select-none whitespace-nowrap pt-6 text-center text-[13.4vw] leading-[0.78] tracking-[-0.05em] text-cream/95 lg:text-[12.4vw] 2xl:text-[170px]">
+          ZAYTABLE<span className="text-burgundy">.</span>
+        </p>
+        <div className="flex flex-col justify-between gap-2 py-6 font-mono text-[10px] uppercase tracking-[0.16em] text-cream/40 sm:flex-row">
+          <p>© {new Date().getFullYear()} Zaytable. Made in India.</p>
+          <p>3D food models: Poly Haven (CC0)</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
