@@ -39,4 +39,4 @@ Import this repo on Vercel; `vercel.json` sets the build. Add `MONGODB_URI` (for
 
 ## Credits
 
-3D food models: [Poly Haven](https://polyhaven.com) (CC0).
+3D dishes: photo-scanned food from Sketchfab (via Objaverse), CC BY 4.0, credited in the site footer and `shared/menus.js`. Models are meshopt-compressed with WebP textures; menu stills live in `client/public/thumbs`.

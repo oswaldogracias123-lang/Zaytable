@@ -1,11 +1,22 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import { OrbitControls, useGLTF } from '@react-three/drei';
 import { MathUtils, type Group } from 'three';
-import { FoodModel } from './FoodModel';
+import { FoodModel, modelUrl } from './FoodModel';
 import { Lights } from './Lights';
 import { finePointer, reducedMotion } from './InView';
 import { HERO_DISHES } from './heroDishes';
+
+/** Runs once its Suspense boundary has loaded, then warms the next dish in idle time. */
+function Ready({ index, onReady }: { index: number; onReady: (i: number) => void }) {
+  useEffect(() => {
+    onReady(index);
+    const next = HERO_DISHES[(index + 1) % HERO_DISHES.length].model;
+    const idle = (window as any).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1200));
+    idle(() => useGLTF.preload(modelUrl(next)));
+  }, [index, onReady]);
+  return null;
+}
 
 /** Leans the scene a little towards the cursor. */
 function Parallax({ children }: { children: React.ReactNode }) {
@@ -63,22 +74,19 @@ function Dish({ index, onNext }: { index: number; onNext: () => void }) {
   );
 }
 
-export default function HeroScene({ index, onNext }: { index: number; onNext: () => void }) {
+export default function HeroScene({ index, onNext, onReady }: { index: number; onNext: () => void; onReady: (i: number) => void }) {
   return (
     <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 2.4, 5.8], fov: 34 }} gl={{ antialias: true, alpha: true }}>
       <Suspense fallback={null}>
         <Lights shadowY={0.3} shadowOpacity={0.45} />
         <Parallax>
           <Place>
-            <Dish index={index} onNext={onNext} />
+            <Suspense fallback={null}>
+              <Dish index={index} onNext={onNext} />
+              <Ready key={index} index={index} onReady={onReady} />
+            </Suspense>
           </Place>
         </Parallax>
-        {/* preload the other hero dishes so switching is instant */}
-        <group visible={false}>
-          {HERO_DISHES.map((d) => (
-            <FoodModel key={d.model} name={d.model} />
-          ))}
-        </group>
       </Suspense>
       {finePointer() && (
         <OrbitControls enableZoom={false} enablePan={false} minPolarAngle={0.8} maxPolarAngle={1.35} rotateSpeed={0.6} target={[0, 0.2, 0]} />

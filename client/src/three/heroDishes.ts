@@ -1,7 +1,7 @@
-// Signature dishes the hero cycles through, one at a time.
+// Signature dishes the hero cycles through, one at a time. The first is the lightest file, so it lands fastest.
 export const HERO_DISHES = [
-  { model: 'pizza2', name: 'Woodfired Margherita', price: 420, size: 2.6 },
-  { model: 'burger', name: 'Kora Smash Burger', price: 390, size: 1.9 },
-  { model: 'green_curry', name: 'Thai Green Curry', price: 460, size: 2.0 },
-  { model: 'strawberry_chocolate_cake', name: 'Strawberry Chocolate Cake', price: 340, size: 1.9 },
+  { model: 'burger', name: 'Kora Burger & Fries', price: 420, size: 2.5 },
+  { model: 'pizza', name: 'Prosciutto & Rocket Pizza', price: 560, size: 2.5 },
+  { model: 'tandoori_prawns', name: 'Tandoori Prawns', price: 620, size: 2.4 },
+  { model: 'raspberry_cake', name: 'Raspberry Tart', price: 310, size: 1.7 },
 ];

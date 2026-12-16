@@ -11,9 +11,11 @@ type Props = ThreeElements['group'] & {
   ground?: boolean;
 };
 
-export const modelUrl = (name: string) => `/models/${name}.glb`;
+import { ASSET_VERSION } from './thumbs';
 
-/** Loads a CC0 Poly Haven food model and normalises its size and pivot. */
+export const modelUrl = (name: string) => `/models/${name}.glb?v=${ASSET_VERSION}`;
+
+/** Loads a photo-scanned dish (meshopt + WebP) and normalises its size and pivot. */
 export function FoodModel({ name, size = 1, ground = false, ...props }: Props) {
   const { scene } = useGLTF(modelUrl(name));
 

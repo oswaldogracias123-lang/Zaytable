@@ -7,6 +7,7 @@ import type { Menu, MenuItem } from '@shared/index';
 import { MENUS, getMenu, inr } from '../lib/api';
 import { AXIS_COLOURS } from '../lib/taste';
 import { InView } from '../three/InView';
+import { thumbUrl } from '../three/thumbs';
 import { Label, Lines } from './Motion';
 import { MenuApp, VegMark } from './MenuApp';
 
@@ -89,7 +90,15 @@ export function LiveDemo() {
           <div className="relative hidden overflow-hidden rounded-4xl border border-ink/10 bg-cream lg:block">
             <div aria-hidden className="absolute left-1/2 top-[54%] h-[46%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full bg-burgundy-soft" />
             <InView className="absolute inset-0">
-              <Suspense fallback={null}>{dish.model && <DishViewer model={dish.model} size={1.35} lift={0.35} />}</Suspense>
+              <Suspense
+                fallback={
+                  dish.model && (
+                    <img src={thumbUrl(dish.model)!} alt="" aria-hidden className="absolute left-1/2 top-[55%] w-[46%] max-w-[340px] -translate-x-1/2 -translate-y-1/2 object-contain" />
+                  )
+                }
+              >
+                {dish.model && <DishViewer model={dish.model} size={1.35} lift={0.35} />}
+              </Suspense>
             </InView>
 
             {/* dish details */}

@@ -24,7 +24,7 @@ export function DishThumb({ item, className = '' }: { item: Pick<MenuItem, 'mode
   return (
     <div className={`relative grid place-items-center overflow-hidden rounded-2xl bg-sand ${className}`}>
       {url ? (
-        <img src={url} alt={item.name} className="absolute inset-0 h-full w-full scale-110 object-contain" draggable={false} />
+        <img src={url} alt={item.name} width={240} height={240} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain p-1" draggable={false} />
       ) : (
         <span className="font-serif text-3xl italic text-burgundy/70">{item.name.charAt(0)}</span>
       )}

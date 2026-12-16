@@ -36,7 +36,7 @@ export function Footer() {
         </p>
         <div className="flex flex-col justify-between gap-2 py-6 font-mono text-[10px] uppercase tracking-[0.16em] text-cream/40 sm:flex-row">
           <p>© {new Date().getFullYear()} Zaytable. Made in India.</p>
-          <p className="max-w-2xl sm:text-right">3D dishes: {MODEL_CREDITS.map(([w, a]) => `${w} by ${a}`).join(', ')} (CC BY 4.0, via Sketchfab) · cakes, croissant and chai set: Poly Haven (CC0)</p>
+          <p className="max-w-2xl sm:text-right">3D dishes: {MODEL_CREDITS.map(([w, a]) => `${w} by ${a}`).join(', ')} (photo scans, CC BY 4.0, via Sketchfab)</p>
         </div>
       </div>
     </footer>

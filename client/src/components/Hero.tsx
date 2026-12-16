@@ -1,15 +1,18 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useCallback, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { inr } from '../lib/api';
 import { HERO_DISHES } from '../three/heroDishes';
 import { InView } from '../three/InView';
+import { thumbUrl } from '../three/thumbs';
 
 const HeroScene = lazy(() => import('../three/HeroScene'));
 
 export function Hero() {
   const [index, setIndex] = useState(0);
   const dish = HERO_DISHES[index];
+  const [ready, setReady] = useState(-1);
   const next = () => setIndex((i) => (i + 1) % HERO_DISHES.length);
+  const onReady = useCallback((i: number) => setReady(i), []);
 
   return (
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden pt-[72px]" aria-labelledby="hero-title">
@@ -33,9 +36,19 @@ export function Hero() {
 
       {/* the 3D plate sits in front of the wordmark */}
       <div className="enter enter-2 absolute inset-x-0 top-[140px] z-10 h-[320px] sm:bottom-0 sm:top-[10%] sm:h-auto">
+        {/* still of the dish, shown at once and faded out when the 3D model is on screen */}
+        <img
+          src={thumbUrl(dish.model)!}
+          alt=""
+          aria-hidden
+          fetchPriority="high"
+          className={`pointer-events-none absolute left-1/2 top-[48%] w-[62%] max-w-[300px] -translate-x-1/2 -translate-y-1/2 object-contain transition-opacity duration-700 sm:left-[61%] sm:top-[52%] sm:w-[34%] sm:max-w-[520px] ${
+            ready === index ? 'opacity-0' : 'opacity-100'
+          }`}
+        />
         <InView className="h-full w-full">
           <Suspense fallback={null}>
-            <HeroScene index={index} onNext={next} />
+            <HeroScene index={index} onNext={next} onReady={onReady} />
           </Suspense>
         </InView>
       </div>
