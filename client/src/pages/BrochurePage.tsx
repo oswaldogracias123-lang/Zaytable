@@ -3,18 +3,28 @@ import { Check, Download, Printer } from 'lucide-react';
 import { Logo } from '../components/Navbar';
 import { QrCode } from '../components/QrCode';
 import { WORK } from '../components/Work';
-import { MENUS, inr } from '../lib/api';
+import { inr } from '../lib/api';
 import { PLANS } from '../lib/plans';
 import { BROCHURE_PDF, MAIN_QR, TABLE_QRS, wakeDemo } from '../lib/qrDemos';
 
 const SITE = 'zaytable.vercel.app';
-const EMAIL = 'hello@zaytable.example';
+const EMAIL = 'zaytable.zota@gmail.com';
 const PINK = 'text-[#F6C9C0]';
 
-// eight dishes for the 3D gallery, mixed across both demo menus (print JPEGs in /brochure keep the PDF small)
-const DISHES = ['kb-7', 'kb-3', 'kb-1', 'kb-6', 'kb-2', 'kb-8', 'cg-1', 'cg-4']
-  .map((id) => MENUS.flatMap((m) => m.items).find((i) => i.id === id))
-  .filter((d): d is NonNullable<typeof d> => !!d?.model);
+// The brochure shows dishes as 2D photographs (print JPEGs in /brochure keep the PDF small).
+// Photos from Wikimedia Commons under the licences credited on page 2; names match what is pictured.
+const DISHES = [
+  { id: 'burger', name: 'Classic Burger & Fries', price: 420 },
+  { id: 'biryani', name: 'Hyderabadi Chicken Biryani', price: 480 },
+  { id: 'samosa', name: 'Punjabi Samosa Pair', price: 180 },
+  { id: 'pizza', name: 'Margherita Pizza', price: 460 },
+  { id: 'prawns', name: 'Tandoori Prawns', price: 620 },
+  { id: 'steak', name: 'Ribeye Steak & Chips', price: 1250 },
+  { id: 'tart', name: 'Raspberry Tart', price: 320 },
+  { id: 'croissant', name: 'Butter Croissant', price: 180 },
+];
+const PHOTO_CREDITS =
+  'Dish photos via Wikimedia Commons: Horacio Cambeiro (CC BY-SA 3.0), Shivani shipra (CC BY-SA 4.0), Guilhem Vellut (CC BY 2.0), Stu Spivack (CC BY-SA 2.0), Goutamroykol (CC BY-SA 4.0), Socket0 (CC0), ChickenGrass (CC BY-SA 4.0), Herry Wibisono (CC0).';
 
 /** One A4 sheet with the running header and folio. */
 function Sheet({ n, dark = false, children, className = '' }: { n: number; dark?: boolean; children: ReactNode; className?: string }) {
@@ -90,18 +100,13 @@ export function BrochurePage() {
           </div>
 
           <div className="relative flex flex-1 flex-col px-[14mm] pb-[14mm] pt-[9mm]">
-            <img
-              src="/brochure/burger.png"
-              alt="3D burger and fries from a Zaytable menu"
-              className="absolute right-[8mm] top-[4mm] w-[62mm] drop-shadow-[0_8mm_10mm_rgba(0,0,0,0.55)]"
-            />
             <p className={`font-mono text-[7.5pt] uppercase tracking-[0.18em] ${PINK}`}>Scan · Browse · Turn in 3D · Order</p>
             <h1 className="display mt-[4mm] max-w-[115mm] text-[38pt] leading-[0.9]">
               Menus guests <span className="serif-i text-[#F6C9C0]">love</span> to scan.
             </h1>
             <p className="mt-[5mm] max-w-[112mm] text-[10.5pt] leading-relaxed text-cream/75">
               QR digital menus for restaurants across India. Guests scan a card on the table and your menu opens in their
-              browser, with real 3D dishes they can turn before they order.
+              browser, with dish photos or 3D models they can turn before they order.
             </p>
 
             <div className="mt-auto flex items-end justify-between gap-[8mm] border-t border-cream/15 pt-[6mm]">
@@ -158,7 +163,7 @@ export function BrochurePage() {
                 {[
                   ['Opens in about a second', 'No app, no sign-up. Works on any phone camera.'],
                   ['Veg marks and filters', 'Green and red marks, spice level, search and categories.'],
-                  ['Real 3D dishes', 'Photo-scanned models guests can turn and zoom.'],
+                  ['2D or 3D dishes', 'Crisp photos, or 3D models guests can turn and zoom.'],
                   ['English and Hindi', 'Regional languages on the Group plan.'],
                   ['Same-day changes', 'New price or sold out? Send us a WhatsApp.'],
                 ].map(([t, d]) => (
@@ -173,23 +178,24 @@ export function BrochurePage() {
             </div>
           </div>
 
-          {/* 3D gallery */}
+          {/* dish gallery (2D photos in print) */}
           <div className="mx-[14mm] mb-[18mm] mt-[8mm] rounded-[5mm] bg-sand/80 p-[6mm]">
             <div className="flex items-baseline justify-between">
-              <h3 className="font-display text-[14pt] font-black uppercase">Dishes in real 3D</h3>
-              <span className="font-mono text-[6.5pt] uppercase tracking-[0.16em] text-muted">Photo-scanned · turn and zoom</span>
+              <h3 className="font-display text-[14pt] font-black uppercase">Dishes in 2D or 3D</h3>
+              <span className="font-mono text-[6.5pt] uppercase tracking-[0.16em] text-muted">Photos or 3D · whichever suits your menu</span>
             </div>
             <div className="mt-[4mm] grid grid-cols-4 gap-x-[4mm] gap-y-[3mm]">
               {DISHES.map((d) => (
                 <div key={d.id}>
-                  <div className="aspect-[4/3] rounded-[3mm] bg-cream">
-                    <img src={`/brochure/dish-${d.model}.jpg`} alt={d.name} className="h-full w-full object-contain p-[1.5mm]" />
+                  <div className="aspect-[4/3] overflow-hidden rounded-[3mm] bg-cream">
+                    <img src={`/brochure/photo-${d.id}.jpg`} alt={d.name} className="h-full w-full object-cover" />
                   </div>
                   <p className="mt-[1.5mm] truncate text-[7.5pt] font-semibold leading-tight">{d.name}</p>
                   <p className="font-display text-[8.5pt] font-black text-burgundy">{inr(d.price)}</p>
                 </div>
               ))}
             </div>
+            <p className="mt-[3mm] font-mono text-[5pt] leading-relaxed tracking-[0.04em] text-ink/45">{PHOTO_CREDITS}</p>
           </div>
         </Sheet>
 

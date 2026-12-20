@@ -57,8 +57,8 @@ export function Contact() {
           <div className="mt-10 space-y-4 text-sm">
             <p>
               <span className="block text-xs font-semibold uppercase tracking-wider text-muted">Email</span>
-              <a href="mailto:hello@zaytable.example" className="link-draw font-bold">
-                hello@zaytable.example
+              <a href="mailto:zaytable.zota@gmail.com" className="link-draw font-bold">
+                zaytable.zota@gmail.com
               </a>
             </p>
             <p>
