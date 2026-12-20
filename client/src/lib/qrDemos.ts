@@ -22,3 +22,14 @@ export const TABLE_QRS: QrDemo[] = [
 ];
 
 export const BROCHURE_PDF = '/zaytable-brochure.pdf';
+
+/**
+ * The demo's server sleeps when idle (free hosting) and takes up to a minute to wake.
+ * Called when a visitor heads towards the QR codes, so the demo is awake before they scan.
+ */
+let woken = false;
+export function wakeDemo() {
+  if (woken || typeof fetch === 'undefined') return;
+  woken = true;
+  fetch('https://restaurant-qr-automation.onrender.com/api/restaurant', { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
+}

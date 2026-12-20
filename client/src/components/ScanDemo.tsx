@@ -1,11 +1,29 @@
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Download, ScanLine } from 'lucide-react';
 import { Label, Lines } from './Motion';
 import { QrCode } from './QrCode';
-import { BROCHURE_PDF, MAIN_QR, TABLE_QRS } from '../lib/qrDemos';
+import { BROCHURE_PDF, MAIN_QR, TABLE_QRS, wakeDemo } from '../lib/qrDemos';
 
 export function ScanDemo() {
+  // wake the demo server while the visitor is still a few screens away, so the codes open instantly
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        wakeDemo();
+        io.disconnect();
+      },
+      { rootMargin: '2500px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <section id="scan" className="py-24 sm:py-32" aria-labelledby="scan-title">
+    <section ref={ref} id="scan" className="py-24 sm:py-32" aria-labelledby="scan-title">
       <div className="wrap">
         <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
           <div>

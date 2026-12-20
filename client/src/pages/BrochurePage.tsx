@@ -5,7 +5,7 @@ import { QrCode } from '../components/QrCode';
 import { WORK } from '../components/Work';
 import { MENUS, inr } from '../lib/api';
 import { PLANS } from '../lib/plans';
-import { BROCHURE_PDF, MAIN_QR, TABLE_QRS } from '../lib/qrDemos';
+import { BROCHURE_PDF, MAIN_QR, TABLE_QRS, wakeDemo } from '../lib/qrDemos';
 
 const SITE = 'zaytable.vercel.app';
 const EMAIL = 'hello@zaytable.example';
@@ -49,6 +49,7 @@ export function BrochurePage() {
   const [zoom, setZoom] = useState(1);
   useEffect(() => {
     document.title = 'Zaytable — Brochure';
+    wakeDemo();
     const fit = () => setZoom(Math.min(1, (document.documentElement.clientWidth - 24) / 794));
     fit();
     window.addEventListener('resize', fit);
@@ -229,7 +230,7 @@ export function BrochurePage() {
             <div className="relative mt-[6mm] grid grid-cols-3 gap-[6mm]">
               <div className="absolute inset-x-0 top-[2.2mm] h-px bg-cream/25" />
               {[
-                ['Day 1–2', 'We shoot and design', 'Dish photos, 3D for your signatures, your colours and fonts.'],
+                ['Day 1–2', 'We shoot and design', 'Dish photos in 2D or 3D, whichever suits you, in your colours and fonts.'],
                 ['Day 3–5', 'You approve a preview', 'A live link to check every dish, price and photo.'],
                 ['Day 7', 'Cards land on tables', 'Acrylic or card stands with your QR, one per table.'],
               ].map(([day, t, d]) => (

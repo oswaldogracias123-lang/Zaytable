@@ -8,7 +8,7 @@ import { BURGER_LAYERS } from '../three/burgerLayers';
 const BurgerScene = lazy(() => import('../three/BurgerScene'));
 
 const STEPS = [
-  { icon: Camera, n: '01', t: 'We shoot and design', d: 'Dish photographs, 3D for your signatures, your colours and fonts. You approve a preview link.' },
+  { icon: Camera, n: '01', t: 'We shoot and design', d: 'Dish photographs in 2D or 3D, whichever suits your restaurant, in your colours and fonts. You approve a preview link.' },
   { icon: Printer, n: '02', t: 'Cards land on tables', d: 'Branded acrylic or card stands with your QR, one for every table, delivered to your door.' },
   { icon: RefreshCw, n: '03', t: 'Change it any time', d: 'New price, sold-out dish, festive special: tell us on WhatsApp and it’s live the same day.' },
 ];
