@@ -15,6 +15,7 @@ export function Footer() {
             {[
               ['#work', 'Work'],
               ['#demo', 'Live menu'],
+              ['#scan', 'Order demo'],
               ['#how', 'Process'],
               ['#pricing', 'Pricing'],
             ].map(([h, l]) => (
@@ -26,6 +27,9 @@ export function Footer() {
           <div className="flex flex-col gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-cream/70">
             <a href="mailto:hello@zaytable.example" className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
               hello@zaytable.example <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a href="/zaytable-brochure.pdf" download className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
+              Brochure (PDF) <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <span className="py-1">Mumbai · All of India</span>
           </div>

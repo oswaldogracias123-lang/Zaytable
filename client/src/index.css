@@ -197,3 +197,26 @@ input[type='range'].taste::-moz-range-thumb {
 .rise {
   animation: rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* ── Brochure: A4 sheets on screen, edge to edge in print ─────────── */
+.brochure .sheet {
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -30px rgba(33, 21, 15, 0.45);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  .brochure .sheets {
+    zoom: 1 !important;
+  }
+  .brochure .sheet {
+    box-shadow: none;
+    break-after: page;
+  }
+}

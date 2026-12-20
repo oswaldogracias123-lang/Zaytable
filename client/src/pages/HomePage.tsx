@@ -8,6 +8,7 @@ import { Contact } from '../components/Contact';
 import { Footer } from '../components/Footer';
 import { Marquee } from '../components/Marquee';
 import { Work } from '../components/Work';
+import { ScanDemo } from '../components/ScanDemo';
 import { ScrollProgress, SmoothScroll } from '../components/Motion';
 
 export function HomePage() {
@@ -22,6 +23,7 @@ export function HomePage() {
         <Tables />
         <Work />
         <LiveDemo />
+        <ScanDemo />
         <HowItWorks />
         <Pricing />
         <Contact />
