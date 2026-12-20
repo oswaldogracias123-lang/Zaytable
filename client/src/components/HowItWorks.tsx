@@ -8,9 +8,9 @@ import { BURGER_LAYERS } from '../three/burgerLayers';
 const BurgerScene = lazy(() => import('../three/BurgerScene'));
 
 const STEPS = [
-  { icon: Camera, n: '01', t: 'We shoot and design', d: 'Dish photographs in 2D or 3D, whichever suits your restaurant, in your colours and fonts. You approve a preview link.' },
-  { icon: Printer, n: '02', t: 'Cards land on tables', d: 'Branded acrylic or card stands with your QR, one for every table, delivered to your door.' },
-  { icon: RefreshCw, n: '03', t: 'Change it any time', d: 'New price, sold-out dish, festive special: tell us on WhatsApp and it’s live the same day.' },
+  { icon: Camera, n: '01', t: 'We design and build', d: 'Share your menu PDF or a photo. We style your site, dish photos in 2D or 3D and categories, and send a live preview link.' },
+  { icon: Printer, n: '02', t: 'Cards land on tables', d: 'QR table cards printed with your branding, acrylic or wood, delivered ready for every table.' },
+  { icon: RefreshCw, n: '03', t: 'Change it any time', d: 'New price, sold-out dish, festive special: message us on WhatsApp or use your dashboard. Live the same day.' },
 ];
 
 const N = BURGER_LAYERS.length;
@@ -40,7 +40,7 @@ export function HowItWorks() {
         <div className="wrap relative grid min-h-0 flex-1 grid-rows-[auto_1fr] gap-2 pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_200px] lg:grid-rows-1 lg:gap-6 lg:pt-10">
           {/* title */}
           <div className="relative z-10 lg:pt-4">
-            <Label n="05" light>
+            <Label n="06" light>
               Process
             </Label>
             <h2 id="how-title" className="display mt-4 text-[30px] sm:text-[48px] lg:mt-6 lg:text-[58px]">

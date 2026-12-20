@@ -4,11 +4,11 @@ import { Logo } from '../components/Navbar';
 import { QrCode } from '../components/QrCode';
 import { WORK } from '../components/Work';
 import { inr } from '../lib/api';
-import { PLANS } from '../lib/plans';
+import { CONTACT, FAQS, PLANS, PLANS_NOTE, PROBLEMS } from '../lib/plans';
 import { BROCHURE_PDF, MAIN_QR, TABLE_QRS, wakeDemo } from '../lib/qrDemos';
 
 const SITE = 'zaytable.vercel.app';
-const EMAIL = 'zaytable.zota@gmail.com';
+const EMAIL = CONTACT.email;
 const PINK = 'text-[#F6C9C0]';
 
 // The brochure shows dishes as 2D photographs (print JPEGs in /brochure keep the PDF small).
@@ -37,7 +37,7 @@ function Sheet({ n, dark = false, children, className = '' }: { n: number; dark?
         }`}
       >
         <span>Zaytable · QR menu studio</span>
-        <span>0{n} / 04</span>
+        <span>0{n} / 05</span>
       </footer>
     </section>
   );
@@ -53,7 +53,7 @@ function Kicker({ n, children, dark = false }: { n: string; children: ReactNode;
   );
 }
 
-/** Four A4 pages: on screen as sheets, printed (or saved as PDF) edge to edge. */
+/** Five A4 pages: on screen as sheets, printed (or saved as PDF) edge to edge. */
 export function BrochurePage() {
   // on phones and tablets, shrink the A4 sheets to fit the screen (print is unaffected)
   const [zoom, setZoom] = useState(1);
@@ -110,11 +110,12 @@ export function BrochurePage() {
             </p>
 
             <div className="mt-auto flex items-end justify-between gap-[8mm] border-t border-cream/15 pt-[6mm]">
-              <dl className="grid grid-cols-3 gap-[8mm]">
+              <dl className="grid grid-cols-4 gap-[6mm]">
                 {[
                   ['~1 s', 'Menu opens'],
                   ['0', 'Apps to install'],
                   ['7 days', 'Card to table'],
+                  ['0%', 'Commission'],
                 ].map(([v, k]) => (
                   <div key={k}>
                     <dd className="font-display text-[20pt] font-black leading-none">{v}</dd>
@@ -164,8 +165,8 @@ export function BrochurePage() {
                   ['Opens in about a second', 'No app, no sign-up. Works on any phone camera.'],
                   ['Veg marks and filters', 'Green and red marks, spice level, search and categories.'],
                   ['2D or 3D dishes', 'Crisp photos, or 3D models guests can turn and zoom.'],
-                  ['English and Hindi', 'Regional languages on the Group plan.'],
-                  ['Same-day changes', 'New price or sold out? Send us a WhatsApp.'],
+                  ['English and Hindi', 'Your dishes and categories in both.'],
+                  ['Same-day changes', 'New price or sold out? WhatsApp us or use your dashboard.'],
                 ].map(([t, d]) => (
                   <li key={t} className="flex gap-[3mm] py-[2.6mm]">
                     <Check className="mt-[0.6mm] h-[3.6mm] w-[3.6mm] shrink-0 text-burgundy" />
@@ -236,9 +237,9 @@ export function BrochurePage() {
             <div className="relative mt-[6mm] grid grid-cols-3 gap-[6mm]">
               <div className="absolute inset-x-0 top-[2.2mm] h-px bg-cream/25" />
               {[
-                ['Day 1–2', 'We shoot and design', 'Dish photos in 2D or 3D, whichever suits you, in your colours and fonts.'],
-                ['Day 3–5', 'You approve a preview', 'A live link to check every dish, price and photo.'],
-                ['Day 7', 'Cards land on tables', 'Acrylic or card stands with your QR, one per table.'],
+                ['Day 1–2', 'We design and build', 'Send your menu PDF or photo. Dish photos in 2D or 3D, in your colours and fonts.'],
+                ['Within 48 h', 'You approve a preview', 'A live link to check every dish, price and photo.'],
+                ['Day 7', 'Cards land on tables', 'Branded acrylic or wood QR cards, one per table.'],
               ].map(([day, t, d]) => (
                 <div key={day} className="relative">
                   <span className="block h-[4.4mm] w-[4.4mm] rounded-full border-[1.2mm] border-burgundy bg-[#F6C9C0]" />
@@ -254,20 +255,22 @@ export function BrochurePage() {
           <div className="mx-[14mm] mb-[18mm] mt-[9mm] flex flex-1 flex-col">
             <div className="flex items-baseline justify-between">
               <Kicker n="04">Pricing</Kicker>
-              <span className="text-[8pt] text-muted">Hosting and menu changes included. No commission on orders.</span>
+              <span className="text-[8pt] text-muted">One setup fee, then a small monthly plan. Zero commission.</span>
             </div>
             <div className="mt-[4mm] grid grid-cols-3 gap-[3mm]">
               {PLANS.map((p) => (
                 <div key={p.name} className={`flex flex-col rounded-[3mm] border p-[4.5mm] ${p.featured ? 'border-burgundy bg-burgundy text-cream' : 'border-ink/15 bg-white/60'}`}>
                   <div className="flex items-center justify-between">
                     <p className="font-display text-[11pt] font-black uppercase">{p.name}</p>
-                    {p.featured && <span className="rounded-[1mm] bg-cream px-[1.5mm] py-[0.6mm] font-mono text-[5.5pt] uppercase tracking-[0.12em] text-burgundy">Most chosen</span>}
+                    {p.featured && <span className="rounded-[1mm] bg-cream px-[1.5mm] py-[0.6mm] font-mono text-[5.5pt] uppercase tracking-[0.12em] text-burgundy">Most popular</span>}
                   </div>
                   <p className="mt-[2.5mm] font-display text-[19pt] font-black leading-none">
-                    {p.monthly}
-                    {p.monthly.startsWith('₹') && <span className="ml-1 font-sans text-[7.5pt] font-normal opacity-70">/ month</span>}
+                    {p.setup}
+                    <span className="ml-1 font-sans text-[7pt] font-normal opacity-70">setup</span>
                   </p>
-                  <p className="mt-[1mm] text-[7pt] opacity-70">+ {p.setup} one-time setup</p>
+                  <p className="mt-[1mm] text-[7.5pt]">
+                    then <b>{p.monthly} / month</b>
+                  </p>
                   <ul className="mt-[3mm] space-y-[1.4mm] text-[7.5pt]">
                     {p.features.map((f) => (
                       <li key={f} className="flex gap-[1.5mm]">
@@ -282,7 +285,7 @@ export function BrochurePage() {
               {[
                 ['Hosting', 'and upkeep included'],
                 ['Menu changes', 'same day, on WhatsApp'],
-                ['Your own link', 'and branded QR cards'],
+                ['Extra QR cards', 'available any time'],
                 ['0% commission', 'on every order'],
               ].map(([t, d]) => (
                 <div key={t} className="px-[4mm] py-[3.5mm]">
@@ -294,10 +297,93 @@ export function BrochurePage() {
           </div>
         </Sheet>
 
-        {/* ── 04 · order demo + contact ────────────────────────────── */}
-        <Sheet n={4} dark>
+        {/* ── 04 · the problem + questions ─────────────────────────── */}
+        <Sheet n={4}>
+          <div className="px-[14mm] pt-[14mm]">
+            <div className="grid grid-cols-[1fr_1.15fr] gap-[8mm]">
+              <div>
+                <Kicker n="05">The problem</Kicker>
+                <h2 className="display mt-[5mm] text-[28pt] leading-[0.92]">
+                  Why paper menus <span className="serif-i text-burgundy">hold</span> you back.
+                </h2>
+                <p className="mt-[4mm] text-[9pt] leading-relaxed text-ink/70">
+                  Your menu is the one piece of print every guest holds. Paper and static PDFs quietly drain margins, slow table
+                  turns and undersell your kitchen.
+                </p>
+              </div>
+              <ol className="divide-y divide-ink/10 border-y border-ink/10">
+                {PROBLEMS.map((p, i) => (
+                  <li key={p.t} className="flex gap-[3mm] py-[3mm]">
+                    <span className="grid h-[7mm] w-[7mm] shrink-0 place-items-center rounded-[1mm] bg-burgundy font-mono text-[7pt] text-cream">0{i + 1}</span>
+                    <span className="text-[8.5pt] leading-snug">
+                      <b className="font-display text-[10pt] font-black uppercase">{p.t}</b>
+                      <span className="mt-[0.8mm] block text-ink/65">{p.d}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+
+          <div className="mx-[14mm] mt-[9mm] grid grid-cols-3 gap-[3mm]">
+            {[
+              ['Zero waiting for menus', 'Everyone scans the moment they sit down: faster orders, faster table turns.'],
+              ['Live price and dish edits', 'Festive menus, weekend specials or sold-out dishes, changed the same day.'],
+              ['Faster group decisions', 'Photos, veg filters and 3D previews help families pick in half the time.'],
+            ].map(([t, d]) => (
+              <div key={t} className="rounded-[3mm] bg-burgundy p-[4.5mm] text-cream">
+                <p className="font-display text-[10pt] font-black uppercase leading-tight">{t}</p>
+                <p className="mt-[1.5mm] text-[7.5pt] leading-snug text-cream/75">{d}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mx-[14mm] mb-[18mm] mt-[9mm] flex flex-1 flex-col">
+            <Kicker n="06">Questions</Kicker>
+            <h2 className="display mt-[4mm] text-[24pt] leading-[0.92]">
+              Got <span className="serif-i text-burgundy">questions?</span>
+            </h2>
+            <dl className="mt-[5mm] grid grid-cols-2 gap-x-[8mm] gap-y-[4.5mm]">
+              {FAQS.map((f) => (
+                <div key={f.q} className="border-t border-ink/15 pt-[3mm]">
+                  <p className="font-mono text-[6pt] uppercase tracking-[0.16em] text-burgundy">{f.tag}</p>
+                  <dt className="mt-[1mm] font-display text-[10pt] font-black uppercase leading-tight">{f.q}</dt>
+                  <dd className="mt-[1mm] text-[8pt] leading-snug text-ink/70">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-[8mm] grid grid-cols-3 divide-x divide-ink/10 border-y border-ink/10">
+              {[
+                ['Bistros and lounges', 'Pizza to plated mains'],
+                ['Indian kitchens', 'Veg and non-veg marks'],
+                ['Cafés and bakeries', 'Daily specials'],
+              ].map(([t, d], i) => (
+                <div key={t} className={`py-[4mm] ${i ? 'pl-[5mm]' : ''}`}>
+                  <p className="font-mono text-[6pt] uppercase tracking-[0.16em] text-muted">Made for · 0{i + 1}</p>
+                  <p className="mt-[1mm] font-display text-[11pt] font-black uppercase leading-tight">{t}</p>
+                  <p className="text-[7.5pt] text-ink/65">{d}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-auto flex items-center justify-between gap-[6mm] rounded-[3mm] border border-ink/10 bg-sand/80 px-[5mm] py-[4mm]">
+              <p>
+                <span className="block font-mono text-[6.5pt] uppercase tracking-[0.16em] text-burgundy">Risk-free taste test</span>
+                <span className="font-display text-[12pt] font-black uppercase">Your custom demo in 48 hours</span>
+                <span className="block text-[7.5pt] text-ink/65">Try five of your own signature dishes on your phone before you commit.</span>
+              </p>
+              <p className="shrink-0 text-right">
+                <span className="block font-mono text-[6.5pt] uppercase tracking-[0.16em] text-muted">WhatsApp</span>
+                <span className="font-display text-[12pt] font-black">{CONTACT.phone}</span>
+              </p>
+            </div>
+            <p className="mt-[2.5mm] text-right font-mono text-[6pt] uppercase tracking-[0.14em] text-muted">{PLANS_NOTE}</p>
+          </div>
+        </Sheet>
+
+        {/* ── 05 · order demo + contact ────────────────────────────── */}
+        <Sheet n={5} dark>
           <div className="flex flex-1 flex-col px-[14mm] pb-[18mm] pt-[14mm]">
-            <Kicker n="05" dark>
+            <Kicker n="07" dark>
               Order demo · scan with your camera
             </Kicker>
             <h2 className="display mt-[5mm] text-[40pt] leading-[0.9]">
@@ -351,9 +437,14 @@ export function BrochurePage() {
                 <p className="display text-[21pt] leading-[0.95]">
                   Let’s put your menu on <span className="serif-i text-[#F6C9C0]">every</span> table.
                 </p>
-                <p className="mt-[3mm] text-[9pt] text-cream/75">Book a free demo: we’ll send a preview of your own menu within two working days.</p>
-                <p className="mt-[3mm] font-mono text-[8pt] uppercase tracking-[0.14em]">
-                  {EMAIL} · {SITE}
+                <p className="mt-[3mm] text-[9pt] text-cream/75">Send your menu PDF or photo on WhatsApp: we’ll reply with a live branded preview within 48 hours.</p>
+                <p className="mt-[3mm] font-display text-[13pt] font-black leading-none">
+                  WhatsApp {CONTACT.phone}
+                </p>
+                <p className="mt-[2mm] font-mono text-[7pt] uppercase leading-relaxed tracking-[0.12em] text-cream/85">
+                  PR desk {CONTACT.pr} · {EMAIL} · {SITE}
+                  <br />
+                  <span className="text-cream/55">Serving {CONTACT.cities}</span>
                 </p>
               </div>
               <div className="relative flex shrink-0 flex-col items-center gap-[1.5mm]">

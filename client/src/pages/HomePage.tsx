@@ -9,6 +9,8 @@ import { Footer } from '../components/Footer';
 import { Marquee } from '../components/Marquee';
 import { Work } from '../components/Work';
 import { ScanDemo } from '../components/ScanDemo';
+import { Problem } from '../components/Problem';
+import { Faq } from '../components/Faq';
 import { ScrollProgress, SmoothScroll } from '../components/Motion';
 
 export function HomePage() {
@@ -21,11 +23,13 @@ export function HomePage() {
         <Hero />
         <Marquee />
         <Tables />
+        <Problem />
         <Work />
         <LiveDemo />
         <ScanDemo />
         <HowItWorks />
         <Pricing />
+        <Faq />
         <Contact />
       </main>
       <Footer />

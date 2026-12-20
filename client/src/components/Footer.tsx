@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { MODEL_CREDITS } from '@shared/menus.js';
+import { CONTACT } from '../lib/plans';
 
 export function Footer() {
   return (
@@ -18,6 +19,7 @@ export function Footer() {
               ['#scan', 'Order demo'],
               ['#how', 'Process'],
               ['#pricing', 'Pricing'],
+              ['#faq', 'Questions'],
             ].map(([h, l]) => (
               <a key={h} href={h} className="link-draw w-fit py-3 hover:text-cream">
                 {l}
@@ -25,8 +27,14 @@ export function Footer() {
             ))}
           </nav>
           <div className="flex flex-col gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-cream/70">
-            <a href="mailto:zaytable.zota@gmail.com" className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
-              zaytable.zota@gmail.com <ArrowUpRight className="h-3.5 w-3.5" />
+            <a href={`mailto:${CONTACT.email}`} className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
+              {CONTACT.email} <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
+              WhatsApp {CONTACT.phone} <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a href={CONTACT.prHref} className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
+              PR desk {CONTACT.pr}
             </a>
             <a href="/zaytable-brochure.pdf" download className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
               Brochure (PDF) <ArrowUpRight className="h-3.5 w-3.5" />

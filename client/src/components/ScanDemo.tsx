@@ -27,7 +27,7 @@ export function ScanDemo() {
       <div className="wrap">
         <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
           <div>
-            <Label n="04">Order demo</Label>
+            <Label n="05">Order demo</Label>
             <h2 id="scan-title" className="h2 mt-8">
               <Lines lines={['One QR.', <><span className="serif-i text-burgundy">Every</span> table.</>]} />
             </h2>

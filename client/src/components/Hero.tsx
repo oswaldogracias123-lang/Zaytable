@@ -49,8 +49,8 @@ export function Hero() {
             <span className="serif-i text-burgundy">love</span> to scan.
           </h1>
           <p className="enter enter-4 mt-5 max-w-md text-[15px] leading-relaxed text-muted sm:text-base">
-            Branded QR table cards and a menu that opens in the browser, with real 3D dishes guests can turn before they order. No
-            app to download.
+            Branded QR table cards and a menu that opens in the browser, with 3D dishes or photos guests can turn before they order. Built
+            for restaurants and cafés across India, no app needed.
           </p>
         </div>
         <div className="enter enter-4 pointer-events-auto flex flex-col items-stretch gap-4 sm:flex-row sm:items-end sm:justify-between lg:flex-col lg:items-end">

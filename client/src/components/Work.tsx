@@ -87,7 +87,7 @@ export function Work() {
       <div className="wrap">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
-            <Label n="02">Selected work</Label>
+            <Label n="03">Selected work</Label>
             <h2 id="work-title" className="h2 mt-8">
               <Lines lines={['Built, not', <span className="serif-i text-burgundy">templated.</span>]} />
             </h2>

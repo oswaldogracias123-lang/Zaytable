@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Label } from './Motion';
 import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { sendEnquiry, type EnquiryPayload } from '../lib/api';
+import { CONTACT } from '../lib/plans';
 
 const EMPTY: EnquiryPayload = {
   restaurantName: '',
@@ -47,23 +48,36 @@ export function Contact() {
     <section id="contact" className="flex min-h-[100svh] items-center bg-sand/60 py-24" aria-labelledby="contact-title">
       <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <Label n="07">Book a demo</Label>
+          <Label n="09">Book a demo</Label>
           <h2 id="contact-title" className="display mt-6 text-[40px] sm:text-[56px] lg:text-[64px]">
             Let’s put your menu on <span className="serif-i text-burgundy">every</span> table.
           </h2>
           <p className="mt-5 max-w-md text-muted">
-            Tell us about your restaurant. We’ll send a free preview of your menu on Zaytable within two working days.
+            Send your menu PDF or a photo on WhatsApp, or fill in the form. We’ll reply with a live branded preview within 48 hours.
           </p>
           <div className="mt-10 space-y-4 text-sm">
             <p>
+              <span className="block text-xs font-semibold uppercase tracking-wider text-muted">Phone / WhatsApp</span>
+              <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="link-draw inline-block py-1 font-bold">
+                {CONTACT.phone}
+              </a>
+              <span className="block text-muted">
+                PR desk:{' '}
+                <a href={CONTACT.prHref} className="link-draw inline-block py-1 font-semibold text-ink">
+                  {CONTACT.pr}
+                </a>
+              </span>
+            </p>
+            <p>
               <span className="block text-xs font-semibold uppercase tracking-wider text-muted">Email</span>
-              <a href="mailto:zaytable.zota@gmail.com" className="link-draw font-bold">
-                zaytable.zota@gmail.com
+              <a href={`mailto:${CONTACT.email}`} className="link-draw inline-block py-1 font-bold">
+                {CONTACT.email}
               </a>
             </p>
             <p>
-              <span className="block text-xs font-semibold uppercase tracking-wider text-muted">Based in</span>
-              <span className="font-bold">Mumbai, serving restaurants across India</span>
+              <span className="block text-xs font-semibold uppercase tracking-wider text-muted">Studio</span>
+              <span className="font-bold">Mumbai, Maharashtra · QR table stands shipped nationwide</span>
+              <span className="block text-muted">{CONTACT.cities}</span>
             </p>
           </div>
         </div>

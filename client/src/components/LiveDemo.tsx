@@ -44,7 +44,7 @@ export function LiveDemo() {
         {/* heading row */}
         <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
           <div>
-            <Label n="03">Live menu</Label>
+            <Label n="04">Live menu</Label>
             <h2 id="demo-title" className="h2 mt-8">
               <Lines lines={['Scan the table.', <><span className="serif-i text-burgundy">Taste</span> the menu.</>]} />
             </h2>
