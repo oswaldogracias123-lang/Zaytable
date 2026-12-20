@@ -4,8 +4,8 @@ import { createContext, useEffect, useRef, useState, type ReactNode } from 'reac
 export const OnScreen = createContext(true);
 
 /**
- * Mounts its children (usually a <Canvas>) only while the box is near the viewport,
- * so the page never holds more than a couple of live WebGL contexts.
+ * Mounts its children (usually a <Canvas>) the first time the box comes near the viewport and keeps
+ * them; scenes pause themselves while off screen (see PauseOffscreen), so they cost nothing there.
  */
 export function InView({
   children,
@@ -32,9 +32,12 @@ export function InView({
     const cic = window.cancelIdleCallback ?? window.clearTimeout;
     const near = new IntersectionObserver(
       ([e]) => {
+        // once a scene has been shown it stays loaded (only paused while off screen), so scrolling
+        // back to it is instant instead of rebuilding the 3D from scratch
+        if (!e.isIntersecting) return;
         cic(idle);
-        if (e.isIntersecting) idle = ric(() => setVisible(true), { timeout: 400 });
-        else setVisible(false);
+        idle = ric(() => setVisible(true), { timeout: 300 });
+        near.disconnect();
       },
       { rootMargin: margin }
     );

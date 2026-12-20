@@ -53,7 +53,7 @@ export function HowItWorks() {
 
           {/* burger */}
           <div className="relative min-h-[240px]">
-            <InView className="absolute inset-0" margin="600px 0px">
+            <InView className="absolute inset-0" margin="1500px 0px">
               <Suspense fallback={null}>
                 <BurgerScene progress={scrollYProgress} />
               </Suspense>

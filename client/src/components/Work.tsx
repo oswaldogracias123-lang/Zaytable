@@ -4,7 +4,7 @@ import { Label, Lines } from './Motion';
 import { finePointer } from '../three/InView';
 
 // Live restaurant sites built by Zaytable. `shot` is a full-length capture of the live page.
-const WORK = [
+export const WORK = [
   {
     name: 'Zarafshan',
     kind: 'Afghan fine dining',
