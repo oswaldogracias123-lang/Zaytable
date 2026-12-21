@@ -1,7 +1,7 @@
 // Builds the Zaytable Instagram posts (1080×1350, 4:5) as posts.html, then renders post-1.png … post-6.png.
 // Run from the repo root:  node marketing/instagram/build.mjs
 // Needs Google Chrome, the client's node_modules (qrcode), and puppeteer-core in PPTR_DIR (a folder with node_modules).
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
@@ -18,7 +18,8 @@ const qr = (v) => QRS[v];
 const img = (f) => pathToFileURL(join(here, '../../client/public/brochure', f)).href;
 
 const WA = '+91 79001 53894';
-const MARK = `<span class="mark">ZAYTABLE<i>.</i></span>`;
+const MARK_SVG = readFileSync(join(here, '../../brand/zaytable-mark.svg'), 'utf8').replace(/ width="\d+" height="\d+"/, ' class="logo-mark"');
+const MARK = `<span class="mark">${MARK_SVG}<span>ZAYTABLE<i>.</i></span></span>`;
 const foot = (n, dark) => `<div class="foot ${dark ? 'on-dark' : ''}"><span>${MARK}</span><span>zaytable.vercel.app</span><span>0${n} / 06</span></div>`;
 
 const posts = [
@@ -26,7 +27,7 @@ const posts = [
   `<section class="post dark">
     <img class="bg" src="${img('cover.jpg')}" alt="">
     <div class="shade"></div>
-    <div class="top on-dark"><span>QR menu studio · Mumbai</span><span><b class="dot"></b> Taking new restaurants</span></div>
+    <div class="top on-dark"><span class="toplogo">${MARK}</span><span><b class="dot"></b> Taking new restaurants</span></div>
     <div class="bottom">
       <p class="kick pink">Scan · Browse · Turn in 3D · Dine</p>
       <h1 class="display xl">Menus guests <em>love</em> to scan.</h1>
@@ -163,7 +164,10 @@ body{background:#ddd;font-family:'Inter Tight',sans-serif;color:#21150F}
 .chips span{border:2px solid rgba(255,248,238,.35);border-radius:6px;padding:12px 20px;font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.12em;text-transform:uppercase}
 .foot{position:absolute;left:88px;right:88px;bottom:56px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:19px;letter-spacing:.18em;text-transform:uppercase;color:rgba(33,21,15,.5);border-top:2px solid rgba(33,21,15,.12);padding-top:24px}
 .foot.on-dark{color:rgba(255,248,238,.6);border-color:rgba(255,248,238,.18)}
-.mark{font-family:Archivo,sans-serif;font-weight:900;font-size:28px;letter-spacing:-.03em;color:#21150F}
+.mark{display:inline-flex;align-items:center;gap:12px;font-family:Archivo,sans-serif;font-weight:900;font-size:28px;letter-spacing:-.03em;color:#21150F}
+.logo-mark{width:40px;height:40px;flex:none}
+.toplogo .mark{font-size:40px;gap:16px}.toplogo .logo-mark{width:58px;height:58px}
+.top{align-items:center}
 .on-dark .mark{color:#FFF8EE}.mark i{font-style:normal;color:#C23A48}
 .problems{list-style:none;margin-top:64px;border-top:2px solid rgba(255,248,238,.2)}
 .problems li{display:flex;gap:36px;padding:34px 0;border-bottom:2px solid rgba(255,248,238,.2)}

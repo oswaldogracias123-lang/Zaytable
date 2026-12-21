@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Check, Download, Printer } from 'lucide-react';
 import { Logo } from '../components/Navbar';
+import { MARK_SVG } from '../components/brandMark';
 import { QrCode } from '../components/QrCode';
 import { WORK } from '../components/Work';
 import { inr } from '../lib/api';
@@ -36,7 +37,10 @@ function Sheet({ n, dark = false, children, className = '' }: { n: number; dark?
           dark ? 'text-cream/50' : 'text-ink/40'
         }`}
       >
-        <span>Zaytable · QR menu studio</span>
+        <span className="flex items-center gap-[2mm]">
+          <span className="block h-[4mm] w-[4mm]" dangerouslySetInnerHTML={{ __html: MARK_SVG }} />
+          Zaytable · QR menu studio
+        </span>
         <span>0{n} / 05</span>
       </footer>
     </section>

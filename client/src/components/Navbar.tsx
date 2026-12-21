@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Menu as MenuIcon, X } from 'lucide-react';
+import { MARK_SVG } from './brandMark';
 
 const LINKS = [
   { href: '#work', label: 'Work' },
@@ -12,8 +13,11 @@ const LINKS = [
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <span className={`inline-flex items-baseline font-display text-[20px] font-black uppercase tracking-[-0.03em] ${light ? 'text-cream' : 'text-ink'}`}>
-      Zaytable<span className="text-burgundy">.</span>
+    <span className={`inline-flex items-center gap-2.5 font-display text-[20px] font-black uppercase tracking-[-0.03em] ${light ? 'text-cream' : 'text-ink'}`}>
+      <span className="block h-[1.6em] w-[1.6em] shrink-0" dangerouslySetInnerHTML={{ __html: MARK_SVG }} />
+      <span>
+        Zaytable<span className={light ? 'text-[#C23A48]' : 'text-burgundy'}>.</span>
+      </span>
     </span>
   );
 }

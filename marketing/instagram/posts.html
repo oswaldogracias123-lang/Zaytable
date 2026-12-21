@@ -28,7 +28,10 @@ body{background:#ddd;font-family:'Inter Tight',sans-serif;color:#21150F}
 .chips span{border:2px solid rgba(255,248,238,.35);border-radius:6px;padding:12px 20px;font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.12em;text-transform:uppercase}
 .foot{position:absolute;left:88px;right:88px;bottom:56px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:19px;letter-spacing:.18em;text-transform:uppercase;color:rgba(33,21,15,.5);border-top:2px solid rgba(33,21,15,.12);padding-top:24px}
 .foot.on-dark{color:rgba(255,248,238,.6);border-color:rgba(255,248,238,.18)}
-.mark{font-family:Archivo,sans-serif;font-weight:900;font-size:28px;letter-spacing:-.03em;color:#21150F}
+.mark{display:inline-flex;align-items:center;gap:12px;font-family:Archivo,sans-serif;font-weight:900;font-size:28px;letter-spacing:-.03em;color:#21150F}
+.logo-mark{width:40px;height:40px;flex:none}
+.toplogo .mark{font-size:40px;gap:16px}.toplogo .logo-mark{width:58px;height:58px}
+.top{align-items:center}
 .on-dark .mark{color:#FFF8EE}.mark i{font-style:normal;color:#C23A48}
 .problems{list-style:none;margin-top:64px;border-top:2px solid rgba(255,248,238,.2)}
 .problems li{display:flex;gap:36px;padding:34px 0;border-bottom:2px solid rgba(255,248,238,.2)}
@@ -78,14 +81,16 @@ body{background:#ddd;font-family:'Inter Tight',sans-serif;color:#21150F}
 </style></head><body><section class="post dark">
     <img class="bg" src="file:///Users/oswaldo/Music/ZAYTABLE/client/public/brochure/cover.jpg" alt="">
     <div class="shade"></div>
-    <div class="top on-dark"><span>QR menu studio · Mumbai</span><span><b class="dot"></b> Taking new restaurants</span></div>
+    <div class="top on-dark"><span class="toplogo"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024.0 1024.0" class="logo-mark"><rect width="1024" height="1024" rx="225.28" fill="#6B0F1A"/><path d="M312.32 158.72H158.72V312.32" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M711.68 158.72H865.28V312.32" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M312.32 865.28H158.72V711.68" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M711.68 865.28H865.28V711.68" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M649.62 721.92L242.59 721.92L242.59 678.59L437.26 402.77L257.24 402.77L257.24 302.08L644.74 302.08L644.74 345.41L450.07 621.23L649.62 621.23" fill="#FFF8EE"/><rect x="668.05" y="608.56" width="113.36" height="113.36" fill="#F6C9C0"/></svg>
+<span>ZAYTABLE<i>.</i></span></span></span><span><b class="dot"></b> Taking new restaurants</span></div>
     <div class="bottom">
       <p class="kick pink">Scan · Browse · Turn in 3D · Dine</p>
       <h1 class="display xl">Menus guests <em>love</em> to scan.</h1>
       <p class="lede">Branded QR table cards and a menu that opens in the browser in about a second, with dish photos or 3D models guests can turn before they order.</p>
       <div class="chips"><span>No app</span><span>Veg filter</span><span>English & Hindi</span><span>0% commission</span></div>
     </div>
-    <div class="foot on-dark"><span><span class="mark">ZAYTABLE<i>.</i></span></span><span>zaytable.vercel.app</span><span>01 / 06</span></div>
+    <div class="foot on-dark"><span><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024.0 1024.0" class="logo-mark"><rect width="1024" height="1024" rx="225.28" fill="#6B0F1A"/><path d="M312.32 158.72H158.72V312.32" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M711.68 158.72H865.28V312.32" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M312.32 865.28H158.72V711.68" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M711.68 865.28H865.28V711.68" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M649.62 721.92L242.59 721.92L242.59 678.59L437.26 402.77L257.24 402.77L257.24 302.08L644.74 302.08L644.74 345.41L450.07 621.23L649.62 621.23" fill="#FFF8EE"/><rect x="668.05" y="608.56" width="113.36" height="113.36" fill="#F6C9C0"/></svg>
+<span>ZAYTABLE<i>.</i></span></span></span><span>zaytable.vercel.app</span><span>01 / 06</span></div>
   </section>
 <section class="post burgundy">
     <p class="kick pink pad">The problem</p>
@@ -96,7 +101,8 @@ body{background:#ddd;font-family:'Inter Tight',sans-serif;color:#21150F}
       <li><span>03</span><div><b>No pictures to crave</b><p>Plain lists sell nothing. Photos and 3D sell starters, drinks and desserts.</p></div></li>
     </ol>
     <p class="answer pad">Zaytable fixes all three with one QR on every table.</p>
-    <div class="foot on-dark"><span><span class="mark">ZAYTABLE<i>.</i></span></span><span>zaytable.vercel.app</span><span>02 / 06</span></div>
+    <div class="foot on-dark"><span><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024.0 1024.0" class="logo-mark"><rect width="1024" height="1024" rx="225.28" fill="#6B0F1A"/><path d="M312.32 158.72H158.72V312.32" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M711.68 158.72H865.28V312.32" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M312.32 865.28H158.72V711.68" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M711.68 865.28H865.28V711.68" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M649.62 721.92L242.59 721.92L242.59 678.59L437.26 402.77L257.24 402.77L257.24 302.08L644.74 302.08L644.74 345.41L450.07 621.23L649.62 621.23" fill="#FFF8EE"/><rect x="668.05" y="608.56" width="113.36" height="113.36" fill="#F6C9C0"/></svg>
+<span>ZAYTABLE<i>.</i></span></span></span><span>zaytable.vercel.app</span><span>02 / 06</span></div>
   </section>
 <section class="post cream">
     <div class="split">
@@ -113,7 +119,8 @@ body{background:#ddd;font-family:'Inter Tight',sans-serif;color:#21150F}
       <div class="phone"><div class="screen"><img src="file:///Users/oswaldo/Music/ZAYTABLE/client/public/brochure/menu-phone.jpg" alt=""></div></div>
     </div>
     <dl class="stats inset"><div><dd>~1 s</dd><dt>Menu opens</dt></div><div><dd>0</dd><dt>Apps to install</dt></div><div><dd>7 days</dd><dt>Card to table</dt></div><div><dd>0%</dd><dt>Commission</dt></div></dl>
-    <div class="foot "><span><span class="mark">ZAYTABLE<i>.</i></span></span><span>zaytable.vercel.app</span><span>03 / 06</span></div>
+    <div class="foot "><span><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024.0 1024.0" class="logo-mark"><rect width="1024" height="1024" rx="225.28" fill="#6B0F1A"/><path d="M312.32 158.72H158.72V312.32" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M711.68 158.72H865.28V312.32" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M312.32 865.28H158.72V711.68" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M711.68 865.28H865.28V711.68" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M649.62 721.92L242.59 721.92L242.59 678.59L437.26 402.77L257.24 402.77L257.24 302.08L644.74 302.08L644.74 345.41L450.07 621.23L649.62 621.23" fill="#FFF8EE"/><rect x="668.05" y="608.56" width="113.36" height="113.36" fill="#F6C9C0"/></svg>
+<span>ZAYTABLE<i>.</i></span></span></span><span>zaytable.vercel.app</span><span>03 / 06</span></div>
   </section>
 <section class="post ink">
     <img class="bg dim" src="file:///Users/oswaldo/Music/ZAYTABLE/client/public/brochure/kitchen.jpg" alt="">
@@ -127,7 +134,8 @@ body{background:#ddd;font-family:'Inter Tight',sans-serif;color:#21150F}
       <li><span>Within 48 h</span><b>Approve a preview</b><p>A live link to check every dish, price and photo on your own phone.</p></li>
       <li><span>Day 7</span><b>Cards on tables</b><p>Acrylic or wood QR cards with your branding, one for every table.</p></li>
     </ol>
-    <div class="foot on-dark"><span><span class="mark">ZAYTABLE<i>.</i></span></span><span>zaytable.vercel.app</span><span>04 / 06</span></div>
+    <div class="foot on-dark"><span><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024.0 1024.0" class="logo-mark"><rect width="1024" height="1024" rx="225.28" fill="#6B0F1A"/><path d="M312.32 158.72H158.72V312.32" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M711.68 158.72H865.28V312.32" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M312.32 865.28H158.72V711.68" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M711.68 865.28H865.28V711.68" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M649.62 721.92L242.59 721.92L242.59 678.59L437.26 402.77L257.24 402.77L257.24 302.08L644.74 302.08L644.74 345.41L450.07 621.23L649.62 621.23" fill="#FFF8EE"/><rect x="668.05" y="608.56" width="113.36" height="113.36" fill="#F6C9C0"/></svg>
+<span>ZAYTABLE<i>.</i></span></span></span><span>zaytable.vercel.app</span><span>04 / 06</span></div>
   </section>
 <section class="post cream">
     <p class="kick pad">Packages</p>
@@ -154,7 +162,8 @@ body{background:#ddd;font-family:'Inter Tight',sans-serif;color:#21150F}
           </div>
     </div>
     <p class="note pad">Prices in INR · hosting and updates included · 0% commission</p>
-    <div class="foot "><span><span class="mark">ZAYTABLE<i>.</i></span></span><span>zaytable.vercel.app</span><span>05 / 06</span></div>
+    <div class="foot "><span><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024.0 1024.0" class="logo-mark"><rect width="1024" height="1024" rx="225.28" fill="#6B0F1A"/><path d="M312.32 158.72H158.72V312.32" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M711.68 158.72H865.28V312.32" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M312.32 865.28H158.72V711.68" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M711.68 865.28H865.28V711.68" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M649.62 721.92L242.59 721.92L242.59 678.59L437.26 402.77L257.24 402.77L257.24 302.08L644.74 302.08L644.74 345.41L450.07 621.23L649.62 621.23" fill="#FFF8EE"/><rect x="668.05" y="608.56" width="113.36" height="113.36" fill="#F6C9C0"/></svg>
+<span>ZAYTABLE<i>.</i></span></span></span><span>zaytable.vercel.app</span><span>05 / 06</span></div>
   </section>
 <section class="post burgundy">
     <div class="pad">
@@ -177,5 +186,6 @@ body{background:#ddd;font-family:'Inter Tight',sans-serif;color:#21150F}
       </div>
     </div>
     <dl class="stats light inset"><div><dd>~1 s</dd><dt>Menu opens</dt></div><div><dd>0</dd><dt>Apps needed</dt></div><div><dd>7 days</dd><dt>To your tables</dt></div><div><dd>0%</dd><dt>Commission</dt></div></dl>
-    <div class="foot on-dark"><span><span class="mark">ZAYTABLE<i>.</i></span></span><span>zaytable.vercel.app</span><span>06 / 06</span></div>
+    <div class="foot on-dark"><span><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024.0 1024.0" class="logo-mark"><rect width="1024" height="1024" rx="225.28" fill="#6B0F1A"/><path d="M312.32 158.72H158.72V312.32" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M711.68 158.72H865.28V312.32" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M312.32 865.28H158.72V711.68" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M711.68 865.28H865.28V711.68" fill="none" stroke="#F6C9C0" stroke-width="46.08" stroke-linecap="square" stroke-linejoin="miter"/><path d="M649.62 721.92L242.59 721.92L242.59 678.59L437.26 402.77L257.24 402.77L257.24 302.08L644.74 302.08L644.74 345.41L450.07 621.23L649.62 621.23" fill="#FFF8EE"/><rect x="668.05" y="608.56" width="113.36" height="113.36" fill="#F6C9C0"/></svg>
+<span>ZAYTABLE<i>.</i></span></span></span><span>zaytable.vercel.app</span><span>06 / 06</span></div>
   </section></body></html>
