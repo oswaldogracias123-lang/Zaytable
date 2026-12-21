@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { MODEL_CREDITS } from '@shared/menus.js';
 import { CONTACT } from '../lib/plans';
+import { BROCHURE_PDF } from '../lib/qrDemos';
 
 export function Footer() {
   return (
@@ -36,7 +37,7 @@ export function Footer() {
             <a href={CONTACT.prHref} className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
               PR desk {CONTACT.pr}
             </a>
-            <a href="/zaytable-brochure.pdf" download className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
+            <a href={BROCHURE_PDF} download className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
               Brochure (PDF) <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <span className="py-1">Mumbai · All of India</span>

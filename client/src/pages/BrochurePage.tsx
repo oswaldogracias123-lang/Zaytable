@@ -264,12 +264,13 @@ export function BrochurePage() {
                     <p className="font-display text-[11pt] font-black uppercase">{p.name}</p>
                     {p.featured && <span className="rounded-[1mm] bg-cream px-[1.5mm] py-[0.6mm] font-mono text-[5.5pt] uppercase tracking-[0.12em] text-burgundy">Most popular</span>}
                   </div>
+                  <p className="mt-[0.8mm] text-[7pt] opacity-70">{p.for}</p>
                   <p className="mt-[2.5mm] font-display text-[19pt] font-black leading-none">
                     {p.setup}
-                    <span className="ml-1 font-sans text-[7pt] font-normal opacity-70">setup</span>
+                    <span className="ml-1 font-sans text-[7pt] font-normal opacity-70">one-time setup</span>
                   </p>
-                  <p className="mt-[1mm] text-[7.5pt]">
-                    then <b>{p.monthly} / month</b>
+                  <p className="mt-[1mm] text-[7pt] leading-snug">
+                    then <b>{p.monthly} / month</b> for maintenance and updates
                   </p>
                   <ul className="mt-[3mm] space-y-[1.4mm] text-[7.5pt]">
                     {p.features.map((f) => (
