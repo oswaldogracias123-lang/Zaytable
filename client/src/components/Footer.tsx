@@ -32,10 +32,10 @@ export function Footer() {
               {CONTACT.email} <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
-              WhatsApp {CONTACT.phone} <ArrowUpRight className="h-3.5 w-3.5" />
+              WhatsApp {CONTACT.whatsappNumber} <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
-            <a href={CONTACT.prHref} className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
-              PR desk {CONTACT.pr}
+            <a href={CONTACT.phoneHref} className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
+              Call {CONTACT.phone}
             </a>
             <a href={BROCHURE_PDF} download className="link-draw inline-flex w-fit items-center gap-1.5 py-3 hover:text-cream">
               Brochure (PDF) <ArrowUpRight className="h-3.5 w-3.5" />

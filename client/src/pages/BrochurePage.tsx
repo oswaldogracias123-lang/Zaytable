@@ -374,7 +374,7 @@ export function BrochurePage() {
               </p>
               <p className="shrink-0 text-right">
                 <span className="block font-mono text-[6.5pt] uppercase tracking-[0.16em] text-muted">WhatsApp</span>
-                <span className="font-display text-[12pt] font-black">{CONTACT.phone}</span>
+                <span className="font-display text-[12pt] font-black">{CONTACT.whatsappNumber}</span>
               </p>
             </div>
             <p className="mt-[2.5mm] text-right font-mono text-[6pt] uppercase tracking-[0.14em] text-muted">{PLANS_NOTE}</p>
@@ -440,10 +440,10 @@ export function BrochurePage() {
                 </p>
                 <p className="mt-[3mm] text-[9pt] text-cream/75">Send your menu PDF or photo on WhatsApp: we’ll reply with a live branded preview within 48 hours.</p>
                 <p className="mt-[3mm] font-display text-[13pt] font-black leading-none">
-                  WhatsApp {CONTACT.phone}
+                  WhatsApp {CONTACT.whatsappNumber}
                 </p>
                 <p className="mt-[2mm] font-mono text-[7pt] uppercase leading-relaxed tracking-[0.12em] text-cream/85">
-                  PR desk {CONTACT.pr} · {EMAIL} · {SITE}
+                  Call {CONTACT.phone} · {EMAIL} · {SITE}
                   <br />
                   <span className="text-cream/55">Serving {CONTACT.cities}</span>
                 </p>

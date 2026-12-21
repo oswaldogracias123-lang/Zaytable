@@ -28,11 +28,10 @@ export const PLANS_NOTE = 'All prices in INR. Extra QR cards available any time.
 
 export const CONTACT = {
   email: 'zaytable.zota@gmail.com',
+  whatsappNumber: '+91 79001 53894',
+  whatsapp: 'https://wa.me/917900153894',
   phone: '+91 93215 19514',
   phoneHref: 'tel:+919321519514',
-  whatsapp: 'https://wa.me/919321519514',
-  pr: '+91 79001 53894',
-  prHref: 'tel:+917900153894',
   cities: 'Mumbai · Pune · Bengaluru · Delhi NCR · Goa · Pan-India',
 };
 

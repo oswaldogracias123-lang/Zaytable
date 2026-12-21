@@ -21,7 +21,7 @@ export const TABLE_QRS: QrDemo[] = [
   { id: 't04', table: 'T04', label: 'Table 04', url: `${BASE}f032eaade00daad414eabeecedfb73bc2828e949d8b26a97` },
 ];
 
-export const BROCHURE_PDF = '/zaytable-brochure.pdf?v=6';
+export const BROCHURE_PDF = '/zaytable-brochure.pdf?v=7';
 
 /**
  * The demo's server sleeps when idle (free hosting) and takes up to a minute to wake.

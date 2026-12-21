@@ -57,14 +57,14 @@ export function Contact() {
           </p>
           <div className="mt-10 space-y-4 text-sm">
             <p>
-              <span className="block text-xs font-semibold uppercase tracking-wider text-muted">Phone / WhatsApp</span>
+              <span className="block text-xs font-semibold uppercase tracking-wider text-muted">WhatsApp</span>
               <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="link-draw inline-block py-1 font-bold">
-                {CONTACT.phone}
+                {CONTACT.whatsappNumber}
               </a>
               <span className="block text-muted">
-                PR desk:{' '}
-                <a href={CONTACT.prHref} className="link-draw inline-block py-1 font-semibold text-ink">
-                  {CONTACT.pr}
+                Call:{' '}
+                <a href={CONTACT.phoneHref} className="link-draw inline-block py-1 font-semibold text-ink">
+                  {CONTACT.phone}
                 </a>
               </span>
             </p>
